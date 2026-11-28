@@ -36,15 +36,29 @@ export default {
     intro: "Sites completos desenvolvidos com foco em segurança, escalabilidade e design.",
     // Cada ano lista só os ids do catálogo (assets/data/projetos.js), na ordem de exibição.
     anos: criarAnos({
+      2023: {
+        imagem: "exibicao_anos/fiocruz.jpeg",
+        itens: ["formacao-tecnico-em-informatica-desenvolvedor-de-ia"],
+      },
+      2024: {
+        imagem: "exibicao_anos/fiocruz.jpeg",
+        itens: ["formacao-tecnico-em-informatica-desenvolvedor-de-ia"],
+      },
       2025: {
+        imagem: "exibicao_anos/fiocruz.jpeg",
         itens: [
-          "brawl-stars-brawler-picker-domador-de-ias",
+          "formacao-tecnico-em-informatica-desenvolvedor-de-ia",
+          "ai-tests",
         ],
       },
       2026: {
         itens: [
-          "meu-portifolio-online-domador-de-ias",
-          "imaginaria-imobiliaria-domador-de-ias",
+          "formacao-analise-e-desenvolvimento-de-sistemas-de-ia",
+          "meu-portifolio-online-desenvolvedor-de-ia",
+          "exam-flow-automation-desenvolvedor-de-ia",
+          "uni-eletronics-desenvolvedor-de-ia",
+          "imaginaria-imobiliaria-desenvolvedor-de-ia",
+          "brawl-stars-brawler-picker-desenvolvedor-de-ia",
         ],
       },
     }),

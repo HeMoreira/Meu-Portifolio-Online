@@ -36,15 +36,30 @@ export default {
     intro: "Interfaces construídas com atenção a detalhes e a quem as usa.",
     // Cada ano lista só os ids do catálogo (assets/data/projetos.js), na ordem de exibição.
     anos: criarAnos({
+      2023: {
+        imagem: "exibicao_anos/fiocruz.jpeg",
+        itens: ["formacao-tecnico-em-informatica-desenvolvedor-frontend"],
+      },
+      2024: {
+        imagem: "exibicao_anos/fiocruz.jpeg",
+        itens: ["formacao-tecnico-em-informatica-desenvolvedor-frontend"],
+      },
       2025: {
+        imagem: "exibicao_anos/fiocruz.jpeg",
         itens: [
-          "brawl-stars-brawler-picker",
+          "formacao-tecnico-em-informatica-desenvolvedor-frontend",
+          "consultation-station",
+          "django-mango",
+          "flask-task",
         ],
       },
       2026: {
         itens: [
-          "imaginaria-imobiliaria",
-          "meu-portifolio-online",
+          "formacao-analise-e-desenvolvimento-de-sistemas-desenvolvedor-frontend",
+          "meu-portifolio-online-desenvolvedor-frontend",
+          "uni-eletronics-desenvolvedor-frontend",
+          "imaginaria-imobiliaria-desenvolvedor-frontend",
+          "brawl-stars-brawler-picker-desenvolvedor-frontend",
         ],
       },
     }),

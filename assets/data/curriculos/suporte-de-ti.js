@@ -36,31 +36,28 @@ export default {
     anos: criarAnos({
       2023: {
         imagem: "exibicao_anos/fiocruz.jpeg",
-        itens: [
-          "formacao-tecnico-em-informatica",
-        ],
+        itens: ["formacao-tecnico-em-informatica-suporte-de-ti"],
       },
       2024: {
         imagem: "exibicao_anos/fiocruz.jpeg",
-        itens: [
-          "formacao-tecnico-em-informatica",
-        ],
+        itens: ["formacao-tecnico-em-informatica-suporte-de-ti"],
       },
       2025: {
-        imagem: "exibicao_anos/fiocruz.jpeg",
+        imagem: "exibicao_anos/ai-tests.jpeg",
         itens: [
-          "formacao-tecnico-em-informatica",
-          "professor-python",
+          "formacao-tecnico-em-informatica-suporte-de-ti",
+          "professor-de-python-suporte-de-ti",
           "ai-tests",
+          "tabela-de-brawlers-excel",
         ],
       },
       2026: {
         itens: [
-          "formacao-analise-e-desenvolvimento-de-sistemas",
+          "formacao-analise-e-desenvolvimento-de-sistemas-suporte-de-ti",
           "exam-flow-automation-suporte-de-ti",
+          "meu-portifolio-online-suporte-de-ti",
           "uni-eletronics-suporte-de-ti",
-          "professor-python",
-          "torne-se-um-programador-melhor-newsletter",
+          "professor-de-python-suporte-de-ti",
         ],
       },
     }),
