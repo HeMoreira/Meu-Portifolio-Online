@@ -17,7 +17,7 @@ export const HOME_SECTIONS = [
 ];
 
 /**
- * Os três currículos. O slug é, ao mesmo tempo:
+ * Os currículos. O slug é, ao mesmo tempo:
  *   - a pasta/rota pública        → /{slug}/
  *   - o arquivo de dados          → assets/data/curriculos/{slug}.js
  *   - a identidade de cor (CSS)   → <html data-accent="{slug}">
@@ -26,4 +26,5 @@ export const CURRICULOS = [
   { slug: "suporte-de-ti", rotulo: "Suporte de TI" },
   { slug: "desenvolvedor-frontend", rotulo: "Front-End" },
   { slug: "domador-de-ias", rotulo: "Domador de IAs" },
+  { slug: "desenvolvedor-versatil", rotulo: "Desenvolvedor Versátil" },
 ];

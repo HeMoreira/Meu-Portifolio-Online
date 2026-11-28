@@ -25,7 +25,7 @@
 }
 
 /* Página inicial — azul-cobalto claro / azul-royal (claro); azul neon / azul escuro (escuro).
-   Distinta das três identidades de currículo. */
+   Distinta das identidades de currículo. */
 :root[data-accent="inicio"] {
   --accent-light-fill: #86b6ff;
   --accent-light-detail: #173185;
@@ -55,4 +55,12 @@
   --accent-light-detail: #0b3c6e;
   --accent-dark-fill: #006960;
   --accent-dark-detail: #5eead4;
+}
+
+/* Desenvolvedor Versátil — laranja claro / marrom escuro */
+:root[data-accent="desenvolvedor-versatil"] {
+  --accent-light-fill: #ffb870;
+  --accent-light-detail: #4a2208;
+  --accent-dark-fill: #8a3d0a;
+  --accent-dark-detail: #ffc78a;
 }

@@ -195,9 +195,9 @@ export const BEAM = {
 };
 
 /* ---------- Pontuação ----------
-   max         pontos para concluir (3)
+   max         pontos para concluir (um por área de currículo: 4)
    skipFirst   a plataforma inicial não pontua (é de onde o jogador parte) */
-export const SCORE = { max: 3, skipFirst: true };
+export const SCORE = { max: 4, skipFirst: true };
 
 /* ---------- Luzes da coleta (canvas) ---------- */
 export const LIGHTS = {

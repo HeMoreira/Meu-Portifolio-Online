@@ -87,6 +87,38 @@ export const CATALOGO_COMPETENCIAS = {
     relacao: { tipo: "projeto", id: "meu-portifolio-online-domador-de-ias" },
   },
 
+  /* ---- Desenvolvedor Versátil (desenvolvimento de sistemas em geral) ---- */
+  "back-end-e-frameworks": {
+    titulo: "Back-end e Frameworks",
+    descricao: "Sistemas web completos com Python (Django e Flask) e C# (ASP.NET Razor Pages), com rotas, autenticação e regras de negócio.",
+    imagem: "competencias/servidor.svg",
+    relacao: { tipo: "projeto", id: "imaginaria-imobiliaria-desenvolvedor" },
+  },
+  "banco-de-dados-e-sql": {
+    titulo: "Banco de Dados e SQL",
+    descricao: "Modelagem, consultas SQL, ORMs e migrações para manter os dados consistentes à medida que o sistema cresce.",
+    imagem: "competencias/banco-de-dados.svg",
+    relacao: { tipo: "projeto", id: "consultation-station" },
+  },
+  "seguranca-de-aplicacoes": {
+    titulo: "Segurança de Aplicações",
+    descricao: "Autenticação, validação de entradas e camadas de proteção baseadas no OWASP Top 10 desde o início do projeto.",
+    imagem: "competencias/codigo.svg",
+    relacao: { tipo: "projeto", id: "imaginaria-imobiliaria-desenvolvedor" },
+  },
+  "automacao-de-processos": {
+    titulo: "Automação de Processos",
+    descricao: "Scripts e ferramentas de linha de comando que eliminam tarefas repetitivas, com tratamento de erros e testes automatizados.",
+    imagem: "competencias/automacao.svg",
+    relacao: { tipo: "projeto", id: "exam-flow-automation" },
+  },
+  "trabalho-em-equipe-e-versionamento": {
+    titulo: "Trabalho em Equipe e Versionamento",
+    descricao: "Git e GitHub, divisão de tarefas e integração do trabalho de várias pessoas em uma mesma entrega.",
+    imagem: "competencias/comunicacao.svg",
+    relacao: { tipo: "projeto", id: "uni-eletronics" },
+  },
+
   /* ---- Suporte de TI ---- */
   "redes-e-conectividade": {
     titulo: "Redes e conectividade",

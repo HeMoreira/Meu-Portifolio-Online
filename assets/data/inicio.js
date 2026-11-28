@@ -26,6 +26,11 @@ const MIDIA_ENGENHARIA_IA = {
   src: "inicio/engenharia-ia_icon.webp",
   alt: "",
 };
+const MIDIA_DESENVOLVIMENTO_VERSATIL = {
+  tipo: "imagem",
+  src: "inicio/desenvolvimento-versatil_icon.webp",
+  alt: "",
+};
 
 export default {
   perfil: { ...PERFIL, funcao: "Portfólio profissional" },
@@ -63,6 +68,14 @@ export default {
         "Como uma boa bagagem em áreas como UI, UX, design, segurança, desenvolvimento de testes, lógica de programação e prompt engineering, sou capaz de trabalhar em stacks com as quais tenho pouca familiaridade sem grandes dificuldades, permitindo que eu me concentre na intenção enquanto LLMs escrevem o código.",
       botao: "Ver portfólio de Engenharia de IA",
       midia: MIDIA_ENGENHARIA_IA,
+    },
+    {
+      slug: "desenvolvedor-versatil",
+      titulo: "Desenvolvedor Versátil",
+      texto:
+        "Da modelagem do banco de dados à interface, passando por back-end, automações e testes, desenvolvo sistemas completos com Python, Django, Flask, ASP.NET e JavaScript, e me adapto rápido a novas tecnologias e a diferentes papéis dentro de uma equipe.",
+      botao: "Ver portfólio de Desenvolvimento de Sistemas",
+      midia: MIDIA_DESENVOLVIMENTO_VERSATIL,
     },
   ],
 };
