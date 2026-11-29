@@ -18,7 +18,7 @@
 export const ANOS_PADRAO = { de: 2023, ate: 2026 };
 
 const VIDEOS = {
-  meuPortifolioOnline: "https://youtu.be/COLE_O_ID_MEUPORTIFOLIOONLINE", // TODO: colocar o ID real
+  meuPortifolioOnline: "https://youtu.be/2zwKDInYVHg ",
   examflowAutomation: "https://youtu.be/QbmaNfXAEBA",
   uniEletronics: "https://youtu.be/N3SIoyP6tAk",
   newsletterLinkedin: "https://youtu.be/JgssIQpqyv8",
@@ -26,11 +26,11 @@ const VIDEOS = {
   brawlerPicker: "https://youtu.be/zVK575CxKmc",
   professorPython: "https://youtu.be/a0H85c0e9Y0",
   aiTests: "https://youtu.be/EDgC-W2cxNM",
-  consultationStation: "https://youtu.be/COLE_O_ID_CONSULTATIONSTATION", // TODO: colocar o ID real
-  crazyChess: "https://youtu.be/COLE_O_ID_CRAZYCHESS", // TODO: colocar o ID real (serve para as versões 1 e 2)
-  djangoMango: "https://youtu.be/COLE_O_ID_DJANGOMANGO", // TODO: colocar o ID real
-  flaskTask: "https://youtu.be/COLE_O_ID_FLASKTASK", // TODO: colocar o ID real
-  tabelaDeBrawlersExcel: "https://youtu.be/COLE_O_ID_TABELADEBRAWLERSexcel", // TODO: colocar o ID real
+  consultationStation: "https://youtu.be/TDuhjZF95FE",
+  crazyChess: "https://youtu.be/Bgag5wSHPAI",
+  djangoMango: "https://youtu.be/yvAgT0RYvE8",
+  flaskTask: "https://youtu.be/S3exmDYyRJk",
+  tabelaDeBrawlersExcel: "https://youtube.com/shorts/DsxIUrFtIuo",
 };
 
 // 2026
