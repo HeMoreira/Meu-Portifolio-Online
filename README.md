@@ -24,7 +24,7 @@ Portfólio profissional: uma página inicial e **quatro currículos** especializ
 A página inicial usa azul. Todas as páginas têm as mesmas quatro seções:
 
 - **Sobre** — foto, nome, função, parágrafos e botões de contato (e-mail, LinkedIn, GitHub). Contato não informado vira botão desabilitado, nunca um link falso.
-- **Competências** — cards com imagem, descrição e um botão que leva ao projeto, experiência ou certificação relacionados. Se o item não estiver naquele currículo, o botão aparece como "Indisponível".
+- **Competências** — cards com imagem, título e "ver detalhes"; ao clicar, o card vira e mostra a descrição. Competências são ocultadas para não ocupar espaço demais com opção "Ver mais competências" para revelar mais opções.
 - **Projetos e Experiência** — uma **linha do tempo por ano** (o ano ativo fica no centro, com o dobro do tamanho) sobre um **carrossel** com os itens do ano. Cada card mostra título, descrição, repositório, quatro métricas em barras e, quando existir, um vídeo do YouTube que pode ser ampliado sobre o card (telas largas). O botão "Ver detalhes" abre um modal com resumo, tecnologias e etapas.
   - 2 ou mais itens no ano: carrossel infinito (botões, pontos e clique nos cards laterais); 1 item: card único; nenhum: estado vazio.
   - Todos os cards do ano têm a altura do maior. Em celulares só o card central aparece.

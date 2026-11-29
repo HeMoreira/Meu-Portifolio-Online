@@ -1,24 +1,71 @@
-/* Competências: grid de cards com imagem circular, título, descrição e botão */
+/* Competências: cards viráveis (frente e verso) e botão "Ver mais competências" */
+
+/* O <li> é flex para o card esticar até a altura da fileira: quando um card vira e muda de altura,
+   os vizinhos acompanham (height: 100% não é confiável quando a própria fileira cresce). */
+.competencias .grid > li {
+  display: flex;
+}
+
+/* display:flex vence o [hidden] do navegador: sem isto os cards "ocultos" continuariam visíveis */
+.competencias .grid > li[hidden] {
+  display: none;
+}
 
 .competencia {
+  flex: 1;
+  min-width: 0;
+  /* a perspectiva do giro vem da animação (competencia.js) */
+}
+
+/* Cada face preenche o card; o link fica na base e alinha entre cards de alturas diferentes */
+.competencia__face {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-5);
   text-align: center;
-  height: 100%;
+}
+
+.competencia[data-virado="false"] .competencia__verso,
+.competencia[data-virado="true"] .competencia__frente {
+  display: none;
 }
 
 .competencia .avatar {
   margin-bottom: var(--space-2);
 }
 
+.competencia__face > .btn {
+  margin-top: auto;
+}
+
+.competencia__verso {
+  align-items: stretch;
+  text-align: left;
+}
+
 .competencia__desc {
-  margin-bottom: var(--space-3);
   color: var(--text-muted);
   font-size: var(--fs-sm);
 }
 
-/* Empurra o botão para a base: cards com textos de tamanhos diferentes alinham */
-.competencia .btn {
+.competencia__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
   margin-top: auto;
+}
+
+.competencias__mais {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.competencias__mais[hidden] {
+  display: none;
 }

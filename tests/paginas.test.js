@@ -4,6 +4,7 @@ import { suite, test, assert, waitFor, sleep, openSite } from "./harness.js";
 import { CURRICULOS, SECTIONS, HOME_SECTIONS } from "../assets/js/config.js";
 import { assetUrl, pageUrl, anchorId, HOME_URL, h } from "../assets/js/core.js";
 import { openModal } from "../assets/js/components/modal.js";
+import { createSobre } from "../assets/js/components/sobre.js";
 import inicio from "../assets/data/inicio.js";
 
 const SLUGS = CURRICULOS.map((c) => c.slug);
@@ -235,6 +236,63 @@ test("blocos do modal: só http(s) vira link e blocos vazios ou desconhecidos n�
   } finally {
     dialog?.close();
   }
+});
+
+suite("páginas: Sobre");
+
+const visivelEm = (el) => el.getClientRects().length > 0;
+
+test("celular: só o 1º parágrafo aparece e \"Ler mais\" revela os demais (e \"Ler menos\" recolhe)", async () => {
+  const pg = await abrirCurriculo("desenvolvedor-frontend", { width: 390, height: 800 });
+  const paragrafos = pg.qa("#sobre .prose p");
+  assert.ok(paragrafos.length > 1, "o teste precisa de um currículo com 2+ parágrafos");
+  const botao = pg.q("#sobre .sobre__mais");
+  assert.ok(botao && visivelEm(botao), "o botão deve aparecer no celular");
+  assert.equal(botao.textContent.trim(), "Ler mais");
+  assert.equal(botao.getAttribute("aria-expanded"), "false");
+  assert.deepEqual(paragrafos.map(visivelEm), paragrafos.map((_, i) => i === 0), "só o primeiro parágrafo visível");
+  assert.equal(pg.doc.getElementById(botao.getAttribute("aria-controls")).contains(paragrafos[1]), true);
+  assert.ok(paragrafos[0].compareDocumentPosition(botao) & Node.DOCUMENT_POSITION_FOLLOWING, "o botão fica depois do 1º parágrafo");
+
+  botao.click();
+  assert.ok(paragrafos.every(visivelEm), "todos os parágrafos visíveis");
+  assert.equal(botao.getAttribute("aria-expanded"), "true");
+  assert.equal(botao.textContent.trim(), "Ler menos");
+  assert.ok(
+    paragrafos.every((par) => par.compareDocumentPosition(botao) & Node.DOCUMENT_POSITION_FOLLOWING),
+    "com o texto aberto, o botão \"Ler menos\" fica depois (abaixo) de todos os parágrafos",
+  );
+
+  botao.click();
+  assert.equal(visivelEm(paragrafos[1]), false);
+  assert.equal(botao.textContent.trim(), "Ler mais");
+  pg.close();
+});
+
+test("tela larga: todos os parágrafos aparecem e o botão \"Ler mais\" não existe visualmente", async () => {
+  const pg = await abrirCurriculo("desenvolvedor-frontend", { width: 1280 });
+  assert.ok(pg.qa("#sobre .prose p").every(visivelEm));
+  assert.equal(visivelEm(pg.q("#sobre .sobre__mais")), false);
+  await pg.resize(390);
+  assert.equal(pg.qa("#sobre .prose p").filter(visivelEm).length, 1, "ao estreitar, volta a ocultar");
+  pg.close();
+});
+
+test("os parágrafos ficam alinhados à esquerda em qualquer largura", async () => {
+  for (const largura of [390, 800, 1280]) {
+    const pg = await abrirCurriculo("desenvolvedor-frontend", { width: largura });
+    pg.q("#sobre .sobre__mais")?.click();
+    for (const p of pg.qa("#sobre .prose p")) {
+      assert.equal(pg.win.getComputedStyle(p).textAlign, "left", `${largura}px: parágrafo fora da esquerda`);
+    }
+    pg.close();
+  }
+});
+
+test("com um único parágrafo não há botão \"Ler mais\"", () => {
+  const secao = createSobre({ nome: "N", funcao: "F" }, { paragrafos: ["Só um."] });
+  assert.equal(secao.querySelector(".sobre__mais"), null);
+  assert.equal(secao.querySelectorAll(".prose p").length, 1);
 });
 
 suite("páginas: núcleo (core.js)");

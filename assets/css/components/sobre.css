@@ -16,6 +16,26 @@
   justify-items: center;
 }
 
+/* Parágrafos sempre alinhados à esquerda, mesmo com o restante centralizado no celular */
+.sobre__texto .prose {
+  justify-self: stretch;
+  text-align: left;
+}
+
+/* Celular: só o 1º parágrafo; "Ler mais" revela o resto (desktop mostra tudo e esconde o botão) */
+.sobre__texto .prose[data-expandido="false"] .sobre__extra {
+  display: none;
+}
+
+.sobre__mais {
+  margin-top: var(--space-2);
+  margin-left: calc(-1 * var(--space-2));
+}
+
+.sobre__mais[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
 .sobre__funcao {
   color: var(--accent-detail);
   font-size: var(--fs-lg);
@@ -27,6 +47,14 @@
 }
 
 @media (min-width: 48rem) {
+  .sobre__mais {
+    display: none;
+  }
+
+  .sobre__texto .prose[data-expandido="false"] .sobre__extra {
+    display: block;
+  }
+
   .sobre {
     grid-template-columns: auto minmax(0, 1fr);
     justify-items: start;

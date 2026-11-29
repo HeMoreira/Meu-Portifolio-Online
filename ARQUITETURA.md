@@ -144,7 +144,7 @@ Cada identidade define 4 valores em `accents.css` (`--accent-{light|dark}-{fill|
 | `footer.js` | rodapé |
 | `section.js` | invólucro `<section>` com título e introdução (`bleed` = largura total) |
 | `sobre.js` | seção Sobre (foto, nome, parágrafos, botões de contato) |
-| `competencia.js` | grid de cards de competência e botão para o item relacionado |
+| `competencia.js` | grid de cards viráveis (frente: imagem, título, "ver detalhes"; verso: texto, voltar, link), com revelação progressiva "Ver mais competências" |
 | `projetos-experiencia.js` | orquestra roadmap + carrossel/card único e o `#hash` |
 | `roadmap.js` | linha do tempo por ano |
 | `carrossel.js` | carrossel infinito |
