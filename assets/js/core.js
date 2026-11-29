@@ -9,7 +9,7 @@
  */
 export const ASSETS_ROOT = new URL("../", import.meta.url);
 
-/** Página inicial (etapa 3), na raiz do site. Resolvida a partir de /assets/, vale para qualquer página. */
+/** Página inicial, na raiz do site. Resolvida a partir de /assets/, vale para qualquer página. */
 export const HOME_URL = new URL("../index.html", ASSETS_ROOT).href;
 
 /** URL da página de um currículo ({slug}.html, na raiz do site). */

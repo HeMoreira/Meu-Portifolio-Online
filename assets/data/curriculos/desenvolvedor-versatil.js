@@ -1,4 +1,4 @@
-/* Currículo: Desenvolvedor Versátil (desenvolvimento de sistemas em geral) — só conteúdo. */
+/* Currículo: Desenvolvedor Versátil — só conteúdo. */
 import { PERFIL, contatos } from "../perfil.js";
 import { criarAnos } from "../projetos.js";
 import { criarCertificacoes } from "../certificacoes.js";

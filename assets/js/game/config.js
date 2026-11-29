@@ -119,7 +119,7 @@ export const LIVES = { max: 3, initial: 3 };
 
 
 /* ==========================================================================
-   Etapa 3 — inimigos, combate, pontuação e fim de jogo
+   Inimigos, combate, pontuação e fim de jogo
    ========================================================================== */
 
 /* ---------- Spritesheets dos inimigos ----------

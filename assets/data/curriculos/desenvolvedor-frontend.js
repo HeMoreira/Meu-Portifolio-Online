@@ -1,4 +1,4 @@
-/* Currículo: Desenvolvedor Front-End — só conteúdo. Marcadores [Exemplo] = substituir. */
+/* Currículo: Desenvolvedor Front-End — só conteúdo. */
 import { PERFIL, contatos } from "../perfil.js";
 import { criarAnos } from "../projetos.js";
 import { criarCertificacoes } from "../certificacoes.js";

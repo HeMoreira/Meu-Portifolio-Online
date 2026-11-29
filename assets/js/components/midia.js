@@ -5,8 +5,8 @@
      figure.media[data-media][data-side]
        div.media__content            ← a imagem/vídeo (recortada, com borda)
        div.media__layer[data-layer]  ← camada de interação RESERVADA, inativa.
-                                       Cobre exatamente a mídia; é onde as
-                                       hitboxes futuras serão inseridas.
+                                       Cobre exatamente a mídia; é onde o modo
+                                       secreto insere as hitboxes.
    Imagens ficam em assets/images/inicio/, vídeos em assets/videos/inicio/.
    ========================================================================== */
 import { h, assetUrl } from "../core.js";

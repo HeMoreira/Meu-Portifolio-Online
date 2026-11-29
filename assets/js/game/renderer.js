@@ -2,9 +2,8 @@
    Renderização — gerenciador do laço de animação (requestAnimationFrame).
 
    O laço só existe enquanto há "sistemas" registrados e a aba está visível:
-   com zero sistemas (etapa 1) NÃO há rAF nenhum, ou seja, custo zero.
-   Etapa 2: física, animação de sprites e câmera entram como sistemas
-   { update(dt, now) } via add(); nada neste arquivo precisa mudar.
+   com zero sistemas NÃO há rAF nenhum, ou seja, custo zero.
+   Física, animação de sprites e câmera entram como sistemas { update(dt, now) } via add().
    ========================================================================== */
 
 const MAX_DT = 1 / 20; // limita saltos (aba em segundo plano, engasgos) a 50 ms

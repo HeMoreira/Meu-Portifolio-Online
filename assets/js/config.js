@@ -18,7 +18,7 @@ export const HOME_SECTIONS = [
 
 /**
  * Os currículos. O slug é, ao mesmo tempo:
- *   - a pasta/rota pública        → /{slug}/
+ *   - a página                    → {slug}.html (na raiz)
  *   - o arquivo de dados          → assets/data/curriculos/{slug}.js
  *   - a identidade de cor (CSS)   → <html data-accent="{slug}">
  */

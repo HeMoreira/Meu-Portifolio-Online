@@ -1,4 +1,3 @@
-/* Rodapé compartilhado */
 import { h } from "../core.js";
 import { icon } from "../icons.js";
 

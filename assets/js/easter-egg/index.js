@@ -3,7 +3,7 @@
 
    Responsabilidades: transições de estado, setas, movimento da foto, campo de
    código e ciclo de vida. A lógica de sequência (sequence.js), de validação
-   (code.js) e o gancho futuro (secret-mode.js) ficam em módulos separados.
+   (code.js) e a ativação do modo secreto (secret-mode.js) ficam em módulos separados.
 
    Uso:   initEasterEggs(main)  →  procura [data-egg] e conecta cada um.
    Nada aqui conhece header, tema ou currículos.

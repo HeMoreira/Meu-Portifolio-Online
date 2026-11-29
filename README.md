@@ -1,181 +1,138 @@
-# Portfólio — fundação + seis currículos + página inicial
+# Meu Portfólio Online
 
-HTML5 + CSS3 + JavaScript puro. Sem frameworks, sem build, sem dependências, sem requisições a fontes externas.
+Portfólio profissional: uma página inicial e **quatro currículos** especializados, cada um com a sua cor, a sua seleção de competências, projetos e certificações. Feito com HTML5, CSS3 e JavaScript puro: **sem frameworks, sem build, sem dependências e sem requisições a fontes externas** (a fonte pixel é local; os vídeos são links do YouTube).
 
-## Como rodar
+> Para entender como o código está organizado e como as peças se conectam, leia o [`ARQUITETURA.md`](ARQUITETURA.md).
 
-Os módulos JS (`type="module"`) exigem um servidor HTTP — abrir o arquivo com duplo clique não funciona:
+## O que o site tem
+
+### Página inicial (`index.html`)
+
+- **Apresentação** com texto e uma foto. A foto é a porta de entrada de um easter egg (veja [Modo secreto](#modo-secreto-easter-egg)).
+- **Uma seção para cada currículo** (Suporte de TI, Front-End, Engenharia de IA e Desenvolvimento de Sistemas), com texto, uma mídia 16:9 de movimento sutil e um botão para a página do currículo. As mídias alternam entre esquerda e direita.
+- Menu com *Apresentação* e *Currículos*, e botão de tema.
+
+### Currículos
+
+| Página | Identidade de cor |
+|---|---|
+| `suporte-de-ti.html` | turquesa |
+| `desenvolvedor-frontend.html` | magenta |
+| `domador-de-ias.html` (Engenharia de IA) | ciano |
+| `desenvolvedor-versatil.html` (Desenvolvimento de Sistemas) | laranja |
+
+A página inicial usa azul. Todas as páginas têm as mesmas quatro seções:
+
+- **Sobre** — foto, nome, função, parágrafos e botões de contato (e-mail, LinkedIn, GitHub). Contato não informado vira botão desabilitado, nunca um link falso.
+- **Competências** — cards com imagem, descrição e um botão que leva ao projeto, experiência ou certificação relacionados. Se o item não estiver naquele currículo, o botão aparece como "Indisponível".
+- **Projetos e Experiência** — uma **linha do tempo por ano** (o ano ativo fica no centro, com o dobro do tamanho) sobre um **carrossel** com os itens do ano. Cada card mostra título, descrição, repositório, quatro métricas em barras e, quando existir, um vídeo do YouTube que pode ser ampliado sobre o card (telas largas). O botão "Ver detalhes" abre um modal com resumo, tecnologias e etapas.
+  - 2 ou mais itens no ano: carrossel infinito (botões, pontos e clique nos cards laterais); 1 item: card único; nenhum: estado vazio.
+  - Todos os cards do ano têm a altura do maior. Em celulares só o card central aparece.
+  - Links como `página.html#projeto-meu-projeto` abrem o ano certo e rolam até o card.
+- **Certificações** — cards com a imagem inteira do certificado e um modal com organização, carga horária, datas, código e link de verificação da credencial.
+
+### Recursos em todas as páginas
+
+- **Tema claro/escuro**: segue o sistema na primeira visita, depois lembra a escolha (entre páginas e abas). Sem "piscada" de tema errado ao carregar.
+- **Identidade de cor por currículo** com contraste WCAG validado automaticamente (texto sobre cor de destaque e cor de destaque sobre os fundos, ≥ 4,5:1, nos dois temas).
+- **Responsivo** (sem rolagem horizontal a partir de 360 px) e com menu mobile.
+- **Acessibilidade**: HTML semântico, link "Pular para o conteúdo", foco visível, seção atual marcada no menu, modal em `<dialog>` nativo, roadmap como abas navegáveis por teclado, carrossel com região `aria-live` e respeito a `prefers-reduced-motion`.
+- **Segurança de conteúdo**: os dados nunca viram HTML (não há `innerHTML` com conteúdo), links externos abrem com `rel="noopener noreferrer"` e só `http(s)`/`mailto:` são aceitos nos dados.
+
+### Modo secreto (easter egg)
+
+Disponível na página inicial em telas **acima de 1024 px**. O jogo só é baixado quando é ativado.
+
+1. Clique (ou Enter/Espaço) na foto da apresentação: as quatro setas aparecem.
+2. Clique nas setas na ordem **↑ ↑ ↓ ↓ ← → ← →**. Um erro zera a sequência.
+3. Digite o código de duas letras no campo "Faça!" (`Esc` volta às setas).
+4. A tela pulsa na cor do site e a página vira um jogo de plataforma em pixel art: **as mídias viram plataformas**.
+
+No jogo:
+
+- **Mover:** `←` `→` ou `A` `D` · **Pular:** `↑`, `W` ou `Espaço` (salto duplo no ar) · **Começar:** `Enter` ou `Espaço`.
+- Pousar em uma plataforma coleta o orbe dela (4 no total). Dois inimigos aparecem nas laterais e disparam feixes: são 3 vidas.
+- Chegar à luz sobre o **rodapé** encerra a partida. O modal mostra vidas, pontos e tempo, com "Jogar novamente" e "Retornar à página inicial".
+- **Sair:** botão "Sair" ou `Esc`, a qualquer momento. Encolher a janela para 1024 px ou menos também desfaz tudo.
+- Durante o jogo os links da página ficam travados.
+
+### Guia de componentes (`/styleguide/`)
+
+Página interna com dados de exemplo que exibe todos os estados dos componentes (0, 1, 2, 3, 4 e 6 itens no carrossel, certificações com e sem detalhes etc.) e permite trocar a identidade de cor ao vivo. É usada pelos testes e pode ser removida na publicação.
+
+## Como rodar o site
+
+Os módulos JavaScript exigem um servidor HTTP (abrir o arquivo com duplo clique não funciona). Na raiz do projeto:
 
 ```bash
-python3 -m http.server 8000      # depois abra http://localhost:8000/
+python3 -m http.server 8000     # depois abra http://localhost:8000/
+# ou: npm start
 # ou: npx serve .
 ```
 
-`/styleguide/` renderiza os componentes dos currículos com dados de exemplo e permite trocar a identidade de cor. Pode ser removida antes de publicar.
+Para publicar basta enviar a pasta (por exemplo, GitHub Pages). Os caminhos são resolvidos a partir dos próprios arquivos, então funciona em subcaminhos como `usuario.github.io/repositorio/`.
 
-## Estrutura
+## Como editar o conteúdo
 
-```
-/
-├── index.html                       página inicial (hub + easter egg)
-├── suporte-de-ti.html  desenvolvedor-frontend.html  desenvolvedor-backend.html
-├── desenvolvedor-fullstack.html  desenvolvedor-freelancer.html  domador-de-ias.html
-├── assets/
-│   ├── css/
-│   │   ├── main.css                 único arquivo linkado pelas páginas (@import dos demais)
-│   │   ├── tokens.css  accents.css  base.css  layout.css
-│   │   └── components/              buttons, badges, cards, sobre, competencias, projetos (card),
-│   │                                roadmap, carrossel, certificacoes, modal, inicio, easter-egg
-│   ├── js/
-│   │   ├── theme.js                 tema claro/escuro (clássico, no <head>)
-│   │   ├── config.js  core.js  icons.js
-│   │   ├── page-shell.js            montagem comum: skip link, header, rodapé, scroll-spy
-│   │   ├── resume-page.js           entrada dos 6 currículos
-│   │   ├── home-page.js             entrada da página inicial
-│   │   ├── components/              header, footer, section, sobre, competencia, projeto (card),
-│   │   │                            projetos-experiencia, roadmap, carrossel,
-│   │   │                            certificacao, modal, midia, inicio
-│   │   └── easter-egg/              módulo ISOLADO do easter egg (ver abaixo)
-│   ├── data/
-│   │   ├── perfil.js                nome, foto e contatos compartilhados
-│   │   ├── inicio.js                conteúdo da página inicial
-│   │   ├── projetos.js              CATÁLOGO central de projetos/experiências + criarAnos()
-│   │   └── curriculos/              um arquivo por currículo ({slug}.js) + exemplo.js
-│   ├── fonts/                       Press Start 2P (OFL) — só o campo "Faça!" usa
-│   ├── images/{perfil,competencias,projetos,certificacoes,inicio,site}/
-│   └── videos/{projetos,inicio}/
-└── styleguide/
-```
+Todo o conteúdo está em `assets/data/`. Os textos e imagens não ficam nos componentes.
 
-## Convenções
-
-- **O `slug` é tudo** nos currículos: página (`{slug}.html`), dados (`assets/data/curriculos/{slug}.js`) e cor (`<html data-accent="{slug}">`). A home usa `data-accent="inicio"` (azul).
-- **Caminhos.** Todas as páginas ficam na raiz e usam `assets/…`. Nos módulos e dados nunca há caminho de página: `assetUrl("images", "inicio/x.webp")`, `pageUrl("slug")` e `HOME_URL` resolvem a partir de `core.js` (funcionam em subcaminhos de hospedagem).
-- **Mídia por categoria, não por página.** Nunca copie arquivos; aponte para o mesmo.
-- **Sem links fictícios.** Contato, repositório ou destino ausentes viram botão desabilitado.
-- **Um único sistema de temas e de cores.** Componentes usam só tokens semânticos (`--accent-fill`, `--accent-detail`, `--on-accent-*`, neutros).
-
-## Currículos — como editar
-
-Tudo em `assets/data/` (detalhes dos campos em `curriculos/exemplo.js`):
-
-- **Nome, foto, e-mail, LinkedIn, GitHub:** `perfil.js` (vale para as seis páginas e para a home; `href: null` = indisponível).
-- **Competência / certificação:** itens em `competencias.itens` e `certificacoes.itens`.
-- **Projetos e experiências:** escritos UMA vez em `assets/data/projetos.js` (catálogo) e associados a cada currículo por id — veja a seção abaixo.
-- **`<title>` e descrição de cada aba:** no `<head>` do `.html`.
-
-## Projetos e Experiência
-
-A seção `#projetos` é um **roadmap de anos** (linha larga, um círculo com imagem por ano, o ativo no centro com o dobro do tamanho) sobre um **carrossel** dos itens do ano ativo.
-
-### Catálogo central — `assets/data/projetos.js`
-
-TODAS as informações de cada item ficam aqui (a chave é o id, que vira a âncora `#projeto-{id}`):
-
-```js
-export const CATALOGO = {
-  "meu-portifolio-online": {
-    tipo: "projeto",              // "projeto" (padrão) | "experiencia" → prefixo "Projeto: " / "Experiência: "
-    titulo, descricao, repositorio, media, metricas /* 4 */, detalhes,
-  },
-};
-```
-
-`media`: imagem em `assets/images/projetos/` ou vídeo em `assets/videos/projetos/`. Vídeos têm botão "Ampliar vídeo" em telas ≥ 56rem (o `<video>` cobre o card com `height: 100%; width: auto`; clicar de novo, ou `Esc`, reduz).
-
-Precisa de um texto diferente em outro currículo? Crie outro item no catálogo com id próprio (ex.: `meu-portifolio-online-suporte-de-ti`) — os currículos nunca sobrescrevem campos.
-
-### Currículos — só ids e ordem (`projetos.anos` em `curriculos/{slug}.js`)
-
-```js
-projetos: {
-  intro: "…",
-  anos: criarAnos({
-    2025: { imagem: "projetos/foto-do-ano.jpeg", itens: ["professor-python", "ai-tests"] }, // ordem = ordem de exibição
-    2026: { itens: ["professor-python", "meu-portifolio-online-suporte-de-ti"] },
-  }),                                   // intervalo padrão 2020–2026; outro: criarAnos({...}, { de: 2018, ate: 2030 })
-},
-```
-
-- O **mesmo id** pode aparecer em vários anos e em vários currículos.
-- Anos sem entrada ficam no roadmap, vazios. `imagem` do ano é opcional (senão usa a imagem de um item, ou um ícone).
-- **Ano inicial = sempre o último da lista** (ou o ano do item citado em `#projeto-{id}`). Para estender a linha do tempo basta aumentar `ate`.
-- **2+ itens** no ano → carrossel infinito (central maior, 2 de cada lado, repetindo quando há poucos; setas, pontos, arrastar, clique nos laterais). **1 item** → card único. **Nenhum** → estado vazio.
-- **Todos os cards do ano têm a mesma altura** (a do maior): uma régua invisível mede uma cópia de cada item e define `--card-h`.
-- Competências continuam apontando para `#projeto-{id}` (`relacao: { tipo: "projeto" | "experiencia", id }`): o link troca de ano e leva ao card.
-- `/styleguide/` (dados em `exemplo.js`, com catálogo local) mostra os estados: 0, 1, 2, 3, 4 e 6 itens.
-
-## Página inicial
-
-`index.html` só declara o casco; `home-page.js` monta header, rodapé e seções com o mesmo `page-shell.js` dos currículos e lê `assets/data/inicio.js`.
-
-- **Apresentação** (`#apresentacao`): texto à esquerda, foto quadrada pequena à direita (ponto de entrada do easter egg) com a legenda "Contra o mundo" apenas abaixo da foto.
-- **Seis áreas** (`#curriculos` agrupa as seções `area-{slug}`), alternando: mídia à esquerda, direita, esquerda… (a apresentação é texto | mídia). No DOM o texto vem primeiro; a inversão é visual (≥ 56rem).
-- **Mídias 16:9** com duas variações de animação sutil (esquerda: sobe e inclina; direita: desce e inclina, durações diferentes e defasadas). Sem animação com `prefers-reduced-motion`.
-- **Navegação:** Apresentação, Currículos e botão de tema; o nome no header volta para a home.
-
-### Adicionar imagens e vídeos às seis seções
-
-1. Coloque o arquivo em `assets/images/inicio/` (imagens) ou `assets/videos/inicio/` (vídeos).
-2. Em `assets/data/inicio.js`, no item da área, troque `midia`:
-   - imagem: `{ tipo: "imagem", src: "inicio/minha-imagem.webp", alt: "descrição" }`
-   - vídeo: `{ tipo: "video", src: "inicio/demo.mp4", mime: "video/mp4", poster: "inicio/capa.webp", alt: "descrição" }`
-3. Use proporção 16:9 (a moldura recorta com `object-fit: cover`). Vídeos não têm autoplay.
-
-Foto pessoal: substitua `perfil/placeholder.svg` (via `perfil.js`) por uma imagem quadrada.
-
-## Easter egg da foto — `assets/js/easter-egg/`
-
-| Arquivo | Papel |
+| Quero alterar… | Arquivo |
 |---|---|
-| `config.js` | sequência, código, breakpoint, estados, transições, nomes de eventos |
-| `sequence.js` | reconhecedor de sequência (puro) |
-| `code.js` | `sanitizeInput`, `normalizeCode`, `isSecretCode` (puros) |
-| `secret-mode.js` | **`activateSecretMode()`** / `deactivateSecretMode()` — ponto de entrada futuro |
-| `markup.js` | estrutura DOM (sem comportamento) |
-| `index.js` | máquina de estados + eventos; `initEasterEggs(scope)` |
-| `components/easter-egg.css` | estilos (estados em `data-egg-state`) |
+| Nome, foto, e-mail, LinkedIn, GitHub (`href: null` = indisponível) | `assets/data/perfil.js` |
+| Texto da home e as áreas de cada currículo | `assets/data/inicio.js` |
+| Um projeto ou experiência (título, descrição, métricas, vídeo, detalhes) | `assets/data/projetos.js` (catálogo) |
+| Uma certificação | `assets/data/certificacoes.js` (catálogo) |
+| Uma competência | `assets/data/competencias.js` (catálogo) |
+| Quais itens aparecem em um currículo, em que ordem e em que ano | `assets/data/curriculos/{slug}.js` (só ids) |
+| `<title>` e descrição de uma aba | o `.html` da página |
+| Cores de um currículo | `assets/css/accents.css` |
 
-Ligação com o resto do site: **uma linha** em `home-page.js` (`initEasterEggs(main)`). Ele não conhece header, tema ou currículos.
+Regras importantes:
 
-**Estados** (`.egg[data-egg-state]`):
+- **Cada item é escrito uma única vez** no catálogo; os currículos só citam o **id**. Para um texto diferente em outro currículo, crie outro item com id próprio.
+- **Imagens por categoria**, em `assets/images/{perfil,competencias,projetos,certificacoes,inicio,exibicao_anos,site,game}/`; nos dados escreva só o caminho dentro da categoria (`"projetos/foto.webp"`). Nunca copie o mesmo arquivo para várias pastas.
+- **Vídeos de projetos** são links do YouTube (`https://youtu.be/ID`). Vídeos da home ficam em `assets/videos/inicio/`.
+- O ano inicial do roadmap é sempre o último da lista. Para estender a linha do tempo, ajuste `ANOS_PADRAO` em `projetos.js` (ou passe `{ de, ate }` ao `criarAnos` do currículo).
+- Os campos de cada tipo de item estão documentados no topo de cada catálogo; `assets/data/curriculos/exemplo.js` mostra todos em uso.
 
-1. `disabled` — tela ≤ 1024px: foto comum, sem papel de botão nem setas.
-2. `idle` — foto + "Contra o mundo". Hover (foto ou área maior, incluindo a região das setas) e foco de teclado acendem a borda e dão tom azulado; em telas de toque (`hover: none`) o realce é permanente.
-3. `active` — clique/Enter/Espaço na foto: legenda some (fade) e 4 setas aparecem ao redor. Cada seta move a foto ~10px e ela retorna (Web Animations; sem movimento com reduced-motion).
-4. `code` — sequência **↑ ↑ ↓ ↓ ← → ← →** completa: foto escurecida e campo "Faça!" (fonte pixel local, 2 letras, foco automático, `label for`/`id`). `Esc` volta ao estado `active`.
-5. `secret` — código `BA` (qualquer caixa) aceito → `activateSecretMode()`.
+### Conteúdo pendente
 
-Sequência errada é descartada na hora (e a tentativa seguinte começa do zero, ou do 1º passo se a tecla errada for ↑). Cliques durante a transição final são ignorados. Entrada: só letras, máximo 2, via `textContent`/`value`; sem `eval`, sem `innerHTML` com dados do usuário, sem armazenamento.
+Alguns itens do catálogo ainda têm links de vídeo `COLE_O_ID…` e algumas competências apontam para ids que não existem mais. O site continua funcionando (botão "Indisponível"), e os testes listam tudo isso como **aviso** (linhas `WARN`) até que seja corrigido.
 
-**Eventos** (CustomEvent com bubbles, a partir de `.egg`): `egg:statechange`, `egg:sequence`, **`egg:secret-activated`**, `egg:secret-deactivated`. Estado global em `<html data-secret-mode="on">`.
+## Testes
 
-### Pontos de extensão para a próxima etapa
+Os testes rodam em um Chromium de verdade e usam as páginas reais do site. Não há dependências no site: o Playwright existe só para os testes.
 
-- **Entrada da funcionalidade:** `activateSecretMode({ root, emit })` em `secret-mode.js` (hoje só marca `data-secret-mode` e emite o evento). Alternativa sem editar o egg: ouvir `egg:secret-activated`.
-- **Camada de interação por mídia:** toda mídia (as 6 áreas e a foto) tem `div.media__layer[data-layer="interaction"][data-active="false"]`, sobreposta exatamente à mídia, com `pointer-events: none` enquanto inativa. É onde as hitboxes serão inseridas (`data-active="true"` habilita eventos). Mídias têm `[data-media]` para serem localizadas.
-- **Animação das mídias:** as mídias flutuam com CSS; o modo secreto pode desligar com `[data-secret-mode] .media { animation: none }`.
-- **Estados novos:** acrescentar em `STATES`/`TRANSITIONS` (`config.js`).
+**Primeira vez** (precisa de Node 18+):
 
-## Sistema de cores
+```bash
+npm install
+npx playwright install chromium
+```
 
-Cada identidade define 4 valores em `accents.css`: `--accent-{light|dark}-{fill|detail}`; os componentes usam só `--accent-fill`, `--accent-detail`, `--on-accent-fill`, `--on-accent-detail`, `--accent-subtle`.
+**Rodar:**
 
-- **Claro:** `fill` = cor clara (texto `--text-main` sobre ela); `detail` = cor escura (texto, bordas, ícones).
-- **Escuro:** papéis invertidos — `detail` clara/neon; `fill` escura saturada com texto branco.
-- Contraste WCAG 2.x validado para as 7 identidades (6 currículos + `inicio`) nos dois temas: texto sobre `fill` ≥ 4.5:1; `detail` sobre `bg`/`surface`/`surface-2`/`accent-subtle` ≥ 4.5:1.
+```bash
+npm test                            # todos (cerca de 2 minutos)
+npm test -- --grep "integridade"    # só os testes cujo nome contém o texto
+npm test -- --grep "reinício"
+```
 
-## Tema
+A saída mostra `PASS`/`FAIL`/`WARN` por teste e termina com código diferente de zero se algo falhar (serve para CI). `WARN` é conteúdo pendente e não reprova.
 
-`theme.js` é a única implementação: sistema na 1ª visita, depois `localStorage` (`portfolio-theme`), compartilhado entre páginas e abas. Qualquer `[data-theme-toggle]` vira botão.
+**Sem Playwright:** sirva a raiz (`python3 -m http.server 8000`) e abra `http://localhost:8000/tests/` no navegador. O filtro é `?grep=texto`.
 
-## Acessibilidade e movimento
+**O que é verificado:**
 
-HTML semântico, skip link, foco visível, `aria-current` na seção ativa, menu mobile com `aria-expanded`, modal em `<dialog>` nativo, barras com `role="meter"`, roadmap como `tablist`/`tab` (setas, Home/End), carrossel com `aria-roledescription` e região `aria-live`, setas do easter egg como `<button>` com `aria-label` em um `role="group"`, gatilho da foto com `role="button"`/`aria-expanded` só quando habilitado. Animações respeitam `prefers-reduced-motion`.
+| Área | O que protege |
+|---|---|
+| Integridade | currículo sem página/dados/cor, id inexistente em currículo, imagem ou arquivo ausente, import de JS com caminho errado, CSS não importado, contraste das cores |
+| Páginas | todas as páginas montam sem erro, estrutura, âncoras e links, menu mobile, scroll-spy, tema, modal, sem rolagem horizontal |
+| Projetos, certificações e competências | catálogos, roadmap, carrossel, cards, modal, vídeos |
+| Easter egg e modo secreto | máquina de estados, sequência, código, ativação, partida, reinício, saída e todas as saídas forçadas, sem sobrar nada na página |
+| Jogo | física e colisão, feixe, teclado, trava de links e coerência de `config.js` |
 
-## Placeholders pendentes
-
-Procure `[Seu Nome]` e `[Exemplo]` (`grep -rn "\[Exemplo\]\|\[Seu Nome\]" .`): nome/foto/contatos (`perfil.js`), `<title>` das páginas, texto de apresentação e das áreas (`inicio.js`), projetos e certificações dos currículos, e as imagens `placeholder*.svg`.
+Para saber onde fica cada suíte e como escrever novos testes, veja a seção "Testes" do [`ARQUITETURA.md`](ARQUITETURA.md).
 
 ## Licenças
 

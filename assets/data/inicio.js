@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Conteúdo da PÁGINA INICIAL — só dados. Marcadores [Seu Nome]/[Exemplo] = substituir.
+   Conteúdo da PÁGINA INICIAL — só dados.
 
    A ordem de `curriculos` define a ordem das seções e a alternância
    (mídia à esquerda / à direita). `slug` deve ser o nome de uma página existente.

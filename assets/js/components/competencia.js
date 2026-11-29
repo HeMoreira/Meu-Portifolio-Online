@@ -24,7 +24,7 @@ export function createCompetencia(item, destinos) {
     ? h(
         "a",
         { class: "btn btn--neutral btn--sm", href: `#${target}` },
-        icon("link"), // ícone de dois elos de corrente
+        icon("link"),
         ACTION_LABEL[relacao.tipo] ?? ACTION_LABEL.projeto,
         srOnly(` relacionado a ${item.titulo}`),
       )

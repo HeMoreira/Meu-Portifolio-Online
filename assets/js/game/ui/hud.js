@@ -1,7 +1,6 @@
 /* ==========================================================================
    HUD do jogo — os controles que existem no modo secreto.
-   Etapa 1: botão "Sair" + aviso para leitores de tela. A etapa 2 acrescenta
-   aqui o botão de instruções e o popup (usando .modal/.btn já existentes).
+   Botão "Sair" + aviso para leitores de tela.
 
    Reaproveita o componente .btn da página (neutralizado pelo pixel-ui.css) e
    é marcado com data-game-keep para escapar da trava de links.

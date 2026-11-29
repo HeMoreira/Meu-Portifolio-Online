@@ -1,4 +1,4 @@
-/* Currículo: Suporte de TI — só conteúdo. Marcadores [Exemplo] = substituir. */
+/* Currículo: Técnico de Informática — só conteúdo.*/
 import { PERFIL, contatos } from "../perfil.js";
 import { criarAnos } from "../projetos.js";
 import { criarCertificacoes } from "../certificacoes.js";

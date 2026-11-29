@@ -4,8 +4,7 @@
    É chamado durante o 3º pulso (tela de carregamento). Nada listado no
    MANIFEST é requisitado antes da ativação do modo secreto.
 
-   Etapas seguintes: novos módulos/imagens (inimigos, sprites) entram no MANIFEST;
-   o restante do fluxo não muda.
+   Novos módulos/imagens entram no MANIFEST; o restante do fluxo não muda.
    ========================================================================== */
 
 import { ENEMIES, SPRITESHEET } from "./config.js";
