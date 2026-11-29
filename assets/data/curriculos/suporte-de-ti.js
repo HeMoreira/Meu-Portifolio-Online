@@ -5,11 +5,11 @@ import { criarCertificacoes } from "../certificacoes.js";
 import { criarCompetencias } from "../competencias.js";
 
 export default {
-  perfil: { ...PERFIL, funcao: "Suporte de TI / Help Desk" },
+  perfil: { ...PERFIL, funcao: "Técnico de Informática" },
 
   sobre: {
     paragrafos: [
-      "Estudante do 3º semestre da graduação em Análise e Desenvolvimento de Sistemas, sou formado como técnico em informática na Fundação Oswaldo Cruz e estou aberto a oportunidades como estagiário na área de Suporte de TI / Help Desk.",
+      "Estudante do 3º semestre da graduação em Análise e Desenvolvimento de Sistemas e com previsão de formação em 06/2028, sou formado como técnico em informática na Fundação Oswaldo Cruz e estou aberto a oportunidades como estagiário na área de Tecnologia da Informação (Suporte, Help-Desk, etc).",
       "Possuo conhecimento variado na área de informática, o que inclui operação e instalação de hardware e software; Instalação, atualização e configuração de sistemas operacionais (Windows/Linux); Arquitetura de redes; Segurança digital; Aplicações de uso variado (Excel, Word, Powerpoint, Canva, etc.) e muito mais.",
       "Possuo ainda uma grande bagagem como desenvolvedor e operador de agentes de IA generativa, fazendo de mim um profissional muito versátil.",
     ],
@@ -17,16 +17,20 @@ export default {
   },
 
   competencias: {
-    intro: "Capacidades relacionadas ao meu trabalho como Suporte de TI / Help Desk.",
+    intro: "Capacidades relacionadas ao meu trabalho como Técnico de Informática.",
     // Só ids do catálogo (assets/data/competencias.js), na ordem de exibição.
     itens: criarCompetencias([
-      "redes-e-conectividade",
-      "sistemas-e-manutencao",
-      "atendimento-ao-usuario",
-      "ferramentas-gerais",
-      "atividades-de-escritorio",
-      "tecnologias-de-desenvolvimento",
-      "comunicacao-e-didatica",
+      "versionamento-e-colaboracao-suporte-de-ti",
+      "automacao-e-integracoes-suporte-de-ti",
+      "comunicacao-didatica-suporte-de-ti",
+      "suporte-usuario-suporte-de-ti",
+
+      "hardware-diagnostico",
+      "sistemas-redes-seguranca",
+      "agentes-multiagente",
+      "devops-agil",
+      "ferramentas-escritorio",
+      "ingles-intermediario",
     ]),
   },
 
@@ -56,7 +60,7 @@ export default {
           "formacao-analise-e-desenvolvimento-de-sistemas-suporte-de-ti",
           "exam-flow-automation-suporte-de-ti",
           "meu-portifolio-online-suporte-de-ti",
-          "uni-eletronics-suporte-de-ti",
+          "uni-eletronics",
           "professor-de-python-suporte-de-ti",
         ],
       },

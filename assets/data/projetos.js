@@ -35,14 +35,14 @@ const VIDEOS = {
 
 // 2026
 
-// Formação em ADS (em andamento) - 4 variantes
- 
+// Formação em ADS (em andamento)
+
 const formacaoAdsBase = {
   tipo: "experiencia",
   titulo: "Formação em andamento - ADS",
   media: { tipo: "imagem", src: "projetos/formacao_ads.jpg" },
 };
- 
+
 const formacaoAnaliseDesenvolvimentoSistemasDesenvolvedor = {
   ...formacaoAdsBase,
   descricao: "Graduação em Análise e Desenvolvimento de Sistemas (em andamento), com base sólida em algoritmos, estruturas de dados, programação orientada a objetos, engenharia de software e desenvolvimento web completo.",
@@ -53,11 +53,11 @@ const formacaoAnaliseDesenvolvimentoSistemasDesenvolvedor = {
     { rotulo: "Trabalho em Equipe", valor: 95 },
   ],
   detalhes: {
-    resumo: "A grade do curso une a base teórica (algoritmos, estruturas de dados, matemática aplicada) à prática de construir software de ponta a ponta: levantamento de requisitos, modelagem com UML, programação orientada a objetos, back-end e front-end, testes automatizados, bancos de dados, segurança e noções de nuvem e DevOps. Os projetos em grupo, como o UniElectronics, mostram essa base aplicada em entregas reais com prazo.",
+    resumo: "A grade do curso une a base teórica (algoritmos, estruturas de dados, matemática aplicada) à prática de construir software de ponta a ponta: levantamento de requisitos, programação orientada a objetos, back-end e front-end, testes automatizados, bancos de dados, segurança, noções de nuvem, DevOps e metodologias ágeis. Os projetos em grupo, como o UniElectronics, mostram essa base aplicada em entregas reais com prazo.",
     tecnologias: ["Algoritmos e Lógica de Programação", "Estrutura de Dados", "Programação Orientada a Objetos", "Engenharia de Software", "Qualidade e Testes de Software", "Desenvolvimento Front-End", "Desenvolvimento Back-End", "Banco de Dados e SQL", "Metodologias Ágeis", "Segurança da Informação"],
   },
 };
- 
+
 const formacaoAnaliseDesenvolvimentoSistemasDesenvolvedorFrontend = {
   ...formacaoAdsBase,
   descricao: "Graduação em Análise e Desenvolvimento de Sistemas (em andamento), com matérias que unem desenvolvimento front-end, interação humano-computador, usabilidade e acessibilidade.",
@@ -68,11 +68,11 @@ const formacaoAnaliseDesenvolvimentoSistemasDesenvolvedorFrontend = {
     { rotulo: "Trabalho em Equipe", valor: 95 },
   ],
   detalhes: {
-    resumo: "Para quem constrói interfaces, o curso soma à parte técnica (HTML, CSS, JavaScript e frameworks modernos) uma base de Interação Humano-Computador, UX/UI, usabilidade e acessibilidade. Isso é reforçado por matérias de programação orientada a objetos, desenvolvimento mobile e metodologias ágeis, que ajudam a trabalhar bem com times de design e back-end.",
+    resumo: "Para quem constrói interfaces, o curso soma à parte técnica (HTML, CSS e JavaScript) uma base de Interação Humano-Computador, UX/UI, usabilidade e acessibilidade. Isso é reforçado por matérias de programação orientada a objetos, desenvolvimento mobile e metodologias ágeis, que ajudam a trabalhar bem com times de design e back-end.",
     tecnologias: ["Desenvolvimento Front-End", "HTML5", "CSS3", "JavaScript", "Interação Humano-Computador", "UX/UI", "Acessibilidade", "Usabilidade", "Desenvolvimento Mobile", "Programação Orientada a Objetos", "Metodologias Ágeis"],
   },
 };
- 
+
 const formacaoAnaliseDesenvolvimentoSistemasDesenvolvedorDeIA = {
   ...formacaoAdsBase,
   descricao: "Graduação em Análise e Desenvolvimento de Sistemas (em andamento). Os fundamentos que o curso reforça (algoritmos, matemática, testes, bancos de dados e segurança) são os mesmos que permitem usar IA com critério e revisar o que ela gera.",
@@ -87,7 +87,7 @@ const formacaoAnaliseDesenvolvimentoSistemasDesenvolvedorDeIA = {
     tecnologias: ["Algoritmos e Lógica de Programação", "Estrutura de Dados", "Matemática Aplicada e Estatística", "Qualidade e Testes de Software", "Engenharia de Software", "Banco de Dados e SQL", "Segurança da Informação", "Computação em Nuvem e DevOps"],
   },
 };
- 
+
 const formacaoAnaliseDesenvolvimentoSistemasSuporteDeTI = {
   ...formacaoAdsBase,
   descricao: "Graduação em Análise e Desenvolvimento de Sistemas (em andamento), com matérias de arquitetura de computadores, sistemas operacionais, redes, segurança e infraestrutura que sustentam o trabalho de suporte e operação.",
@@ -98,12 +98,12 @@ const formacaoAnaliseDesenvolvimentoSistemasSuporteDeTI = {
     { rotulo: "Trabalho em Equipe", valor: 95 },
   ],
   detalhes: {
-    resumo: "Para suporte e infraestrutura, o curso entrega a base de como tudo funciona por baixo: arquitetura de computadores, gerenciamento de memória e processos em Linux e Windows, arquitetura de redes, Internet das Coisas, segurança da informação (criptografia, autenticação, LGPD) e noções de nuvem e contêineres. A governança de TI completa a visão de como a tecnologia atende o negócio.",
-    tecnologias: ["Arquitetura de Computadores", "Sistemas Operacionais (Linux e Windows)", "Arquitetura de Redes", "Internet das Coisas", "Segurança da Informação", "Cybersegurança", "Computação em Nuvem", "Governança de TI"],
+    resumo: "Para suporte e infraestrutura, o curso entrega a base de como tudo funciona por baixo: arquitetura de computadores, gerenciamento de memória e processos em Linux e Windows, arquitetura de redes, Internet das Coisas, segurança da informação (criptografia, autenticação, LGPD) e noções de nuvem e contêineres.",
+    tecnologias: ["Arquitetura de Computadores", "Sistemas Operacionais (Linux e Windows)", "Arquitetura de Redes", "Internet das Coisas", "Segurança da Informação", "Cybersegurança", "Computação em Nuvem"],
   },
 };
- 
-// Meu Portfólio Online - 4 variantes
+
+// Meu Portfólio Online
 
 const meuPortifolioOnlineBase = {
   tipo: "projeto",
@@ -111,10 +111,10 @@ const meuPortifolioOnlineBase = {
   repositorio: "https://github.com/HeMoreira/Meu-Portifolio-Online",
   media: { tipo: "video", src: VIDEOS.meuPortifolioOnline },
 };
- 
+
 const meuPortifolioOnlineDesenvolvedor = {
   ...meuPortifolioOnlineBase,
-  descricao: "Site completo que apresenta meu portfólio (esse em que você está agora), feito com HTML5, CSS3 e JavaScript e planejado para crescer: novos projetos e perfis de leitor entram como dados organizados, sem reescrever a estrutura.",
+  descricao: "Site completo que apresenta meu portfólio (esse em que você está agora), feito com HTML5, CSS3 e JavaScript e planejado desde a base para crescer junto comigo sem precisar ser refeito a cada nova funcionalidade.",
   metricas: [
     { rotulo: "Organização", valor: 90 },
     { rotulo: "Escalabilidade", valor: 95 },
@@ -130,7 +130,7 @@ const meuPortifolioOnlineDesenvolvedor = {
       },
       {
         titulo: "Estrutura pensada para crescer",
-        descricao: "Planejei a organização do conteúdo e do código antes de escrever qualquer linha, para que adicionar um projeto ou um novo perfil de leitor não exija refazer o que já existe.",
+        descricao: "Planejei a organização do conteúdo e do código antes de escrever qualquer linha, para que adicionar um projeto ou um novo currículo não exija refazer o que já existe.",
       },
       {
         titulo: "Implementação com apoio de IA",
@@ -138,16 +138,16 @@ const meuPortifolioOnlineDesenvolvedor = {
       },
       {
         titulo: "Revisão, segurança básica e ajustes",
-        descricao: "Sempre sobra algum ponto fora da curva. Com minha bagagem nas tecnologias usadas, identifiquei e corrigi cada imprecisão, além de aplicar a segurança básica de HTML e JavaScript: cuidado com links para sites externos e tratamento de inputs.",
+        descricao: "Sempre sobra algum ponto fora da curva. Com minha bagagem nas tecnologias usadas, identifiquei e corrigi cada imprecisão, além de aplicar a segurança básica de HTML e JavaScript, como o cuidado com links para sites externos e tratamento de inputs.",
       },
     ],
     tecnologias: ["HTML5", "CSS3", "JavaScript", "Git", "Github", "UX", "UI", "Claude", "ChatGPT", "Gemini", "Prompt Engineering"],
   },
 };
- 
+
 const meuPortifolioOnlineDesenvolvedorFrontend = {
   ...meuPortifolioOnlineBase,
-  descricao: "Site completo com identidade visual própria, layout responsivo com CSS Grid e Flexbox, animações e acessibilidade robusta. O portfólio em que você está agora.",
+  descricao: "Site completo que apresenta meu portfólio (esse em que você está agora), com identidade visual própria, layout responsivo com CSS Grid e Flexbox, animações e acessibilidade robusta.",
   metricas: [
     { rotulo: "Design de Interfaces", valor: 85 },
     { rotulo: "Responsividade", valor: 90 },
@@ -159,7 +159,7 @@ const meuPortifolioOnlineDesenvolvedorFrontend = {
     etapas: [
       {
         titulo: "Requisitos e identidade visual",
-        descricao: "O site precisava servir leitores com interesses diferentes sem parecer um template genérico. Defini uma identidade visual única e a hierarquia de informação antes de construir qualquer tela.",
+        descricao: "O site precisava servir leitores com interesses diferentes sem parecer um template genérico. Defini uma identidade visual única e a hierarquia de informação baseada em diferentes currículos antes de construir qualquer tela.",
       },
       {
         titulo: "Layout responsivo",
@@ -177,14 +177,14 @@ const meuPortifolioOnlineDesenvolvedorFrontend = {
     tecnologias: ["HTML5", "CSS3", "CSS Grid", "Flexbox", "JavaScript", "Design Responsivo", "Acessibilidade Web", "Animações", "UX", "UI", "Claude", "ChatGPT", "Gemini", "Git", "Github"],
   },
 };
- 
+
 const meuPortifolioOnlineDesenvolvedorDeIA = {
   ...meuPortifolioOnlineBase,
-  descricao: "Portfólio completo escrito quase inteiramente por IA (Claude, ChatGPT e Gemini), mas só depois de um planejamento detalhado de requisitos, estrutura e identidade visual feito antes do primeiro prompt.",
+  descricao: "Portfólio completo escrito quase inteiramente por IA (Claude, ChatGPT e Gemini), mas só depois de um planejamento detalhado de requisitos, estrutura e identidade visual pensado antes do primeiro prompt.",
   metricas: [
     { rotulo: "Planejamento antes dos prompts", valor: 90 },
     { rotulo: "Vibe Coding consciente", valor: 85 },
-    { rotulo: "Refinamento de prompts", valor: 85 },
+    { rotulo: "Prompt Engineering", valor: 85 },
     { rotulo: "Revisão do código gerado", valor: 90 },
   ],
   detalhes: {
@@ -206,7 +206,7 @@ const meuPortifolioOnlineDesenvolvedorDeIA = {
     tecnologias: ["Prompt Engineering", "Claude", "ChatGPT", "Gemini", "HTML5", "CSS3", "JavaScript", "Git", "Github"],
   },
 };
- 
+
 const meuPortifolioOnlineSuporteDeTI = {
   ...meuPortifolioOnlineBase,
   descricao: "Site de apresentação pensado para leitores de perfis diferentes, inclusive não técnicos: navegação simples, conteúdo organizado e fácil de manter, feito com HTML5, CSS3 e JavaScript.",
@@ -214,7 +214,7 @@ const meuPortifolioOnlineSuporteDeTI = {
     { rotulo: "Organização", valor: 90 },
     { rotulo: "Simplificação de processos", valor: 85 },
     { rotulo: "Foco no usuário", valor: 90 },
-    { rotulo: "Cobertura da documentação", valor: 70 },
+    { rotulo: "Cobertura da documentação", valor: 95 },
   ],
   detalhes: {
     resumo: "O desenvolvimento do site foi, antes de tudo, um exercício de resolver um problema: apresentar minhas capacidades para pessoas com necessidades diferentes sem sobrecarregar ninguém. Isso envolveu mapear quem usaria a página, simplificar a navegação e deixar o conteúdo fácil de atualizar.",
@@ -236,15 +236,34 @@ const meuPortifolioOnlineSuporteDeTI = {
   },
 };
 
-// Exam Flow Automation - 3 variantes
- 
+// Experiência Rede Énóis
+
+const redeEnois = {
+  tipo: "experiencia",
+  titulo: "Colaborador Rede Énóis",
+  media: { tipo: "imagem", src: "projetos/experiencia_rede_enois.png" },
+  descricao: "De outubro de 2026 até o momento atual, atuo como colaborador da Rede Énóis, uma rede social open source. Participo principalmente como QA com a documentação de bugs, mas também contribuo com código e sugestões de melhorias.",
+  metricas: [
+    { rotulo: "Quality Assurance", valor: 85 },
+    { rotulo: "Contribuição de Código", valor: 70 },
+    { rotulo: "Git e Github", valor: 95 },
+    { rotulo: "Experiência Real", valor: 90 },
+  ],
+  detalhes: {
+    resumo: "Com mais de 50 issues abertas, participo ativamente da garantia de qualidade da Rede Énóis. Meu foco é documentar bugs, sugerir melhorias e contribuir com código, sempre com atenção à experiência do usuário e à manutenção do projeto.",
+    tecnologias: ["React 19", "TypeScript", "Tailwind CSS", "Git", "Github", "Quality Assurance", "Documentação de Bugs", "Colaboração em Projetos Open Source"],
+  },
+};
+
+// Exam Flow Automation
+
 const examFlowAutomationBase = {
   tipo: "projeto",
   titulo: "Exam Flow Automation",
   repositorio: "https://github.com/HeMoreira/Examflow-automation",
   media: { tipo: "video", src: VIDEOS.examflowAutomation },
 };
- 
+
 const examFlowAutomationDesenvolvedor = {
   ...examFlowAutomationBase,
   descricao: "Automação em Python que gera provas completas com três agentes de IA (planejamento, geração e correção), com tratamento de erros, testes automatizados e comandos de CLI. Reduziu a produção de mais de 30 horas por prova para menos de 4.",
@@ -267,7 +286,7 @@ const examFlowAutomationDesenvolvedor = {
       },
       {
         titulo: "Robustez e testes",
-        descricao: "A maior parte dos problemas previsíveis (formatação quebrada, JSON quase correto, entre outros) é tratada por código determinístico. Vários testes com Pytest e comandos definidos em cli.py garantem que o sistema resista a interrupções e a questões inesperadas.",
+        descricao: "A maior parte dos problemas previsíveis (formatação quebrada, JSON quase correto, entre outros) é tratada por código determinístico. Vários testes com Pytest e comandos definidos em cli.py garantem que o sistema resista a interrupções e a problemas inesperadas.",
       },
       {
         titulo: "Entrega",
@@ -277,7 +296,7 @@ const examFlowAutomationDesenvolvedor = {
     tecnologias: ["Python", "Langgraph", "Pytest", "CLI", "JSON", "SQLite", "API Google Forms", "API Google Drive", "Claude", "ChatGPT", "Gemini"],
   },
 };
- 
+
 const examFlowAutomationDesenvolvedorDeIA = {
   ...examFlowAutomationBase,
   descricao: "Sistema multiagente com Langgraph em que Claude, ChatGPT e Gemini têm papéis distintos (planejar, gerar e verificar provas), com saídas estruturadas em JSON e verificação humana no final. Reduziu o processo de mais de 30 horas por prova para menos de 4.",
@@ -304,13 +323,13 @@ const examFlowAutomationDesenvolvedorDeIA = {
       },
       {
         titulo: "Humano no ciclo",
-        descricao: "O processo passou de mais de 30 horas por prova para menos de 4: 1h30 de geração e 2h de verificação manual. A revisão humana ficou onde ela mais importa.",
+        descricao: "O processo passou de mais de 30 horas por prova para menos de 4: 1h30 de geração e 2h de verificação manual. A revisão humana ficou onde ela mais importa: poucas questões problemáticas e verificação final.",
       },
     ],
     tecnologias: ["Langgraph", "Python", "Claude", "ChatGPT", "Gemini", "Prompt Engineering", "JSON", "Pytest", "API Google Forms", "API Google Drive"],
   },
 };
- 
+
 const examFlowAutomationSuporteDeTI = {
   ...examFlowAutomationBase,
   descricao: "Automação de um processo manual caro: criar provas passou de mais de 30 horas para menos de 4 horas, com sistema robusto a interrupções, comandos de linha de comando e documentação.",
@@ -344,18 +363,13 @@ const examFlowAutomationSuporteDeTI = {
   },
 };
 
-// UniElectronics Projeto Uninove - 4 variantes
-// (projeto em grupo de 7 pessoas, desenvolvido inteiramente com IA)
- 
-const uniEletronicsBase = {
+// UniElectronics Projeto Uninove
+
+const uniEletronics = {
   tipo: "projeto",
   titulo: "UniElectronics Projeto Uninove",
   repositorio: "https://github.com/HeMoreira/UniEletronicsProjetoUninove",
   media: { tipo: "video", src: VIDEOS.uniEletronics },
-};
- 
-const uniEletronicsDesenvolvedor = {
-  ...uniEletronicsBase,
   descricao: "CRUD de produtos de uma loja de eletrônicos em ASP.NET com Razor Pages, desenvolvido por um grupo de 7 pessoas. Fui responsável pelo sistema de cadastro e leitura dos produtos.",
   metricas: [
     { rotulo: "Trabalho em equipe", valor: 90 },
@@ -368,7 +382,7 @@ const uniEletronicsDesenvolvedor = {
     etapas: [
       {
         titulo: "Definição do escopo",
-        descricao: "Como projeto de fim de semestre, havia prazo fixo. Precisamos de um escopo que coubesse no tempo disponível, para não acabar com um sistema impossível de finalizar.",
+        descricao: "Como projeto de fim de semestre, havia prazo fixo. Precisamos de um escopo que coubesse no tempo disponível de cada integrante para não acabar com um sistema impossível de finalizar.",
       },
       {
         titulo: "Divisão de tarefas",
@@ -382,100 +396,13 @@ const uniEletronicsDesenvolvedor = {
     tecnologias: ["ASP.NET", "Razor Pages", "C#", "SQLite", "HTML5", "CSS3", "JavaScript", "Trabalho em equipe", "Claude", "Gemini", "Copilot"],
   },
 };
- 
-const uniEletronicsDesenvolvedorFrontend = {
-  ...uniEletronicsBase,
-  descricao: "CRUD de produtos de uma loja de eletrônicos em ASP.NET com Razor Pages (HTML5, CSS3 e JavaScript), feito por um grupo de 7 pessoas que dividiu o sistema em páginas por responsável. Fui responsável pelas telas de cadastro e leitura dos produtos.",
-  metricas: [
-    { rotulo: "Trabalho em equipe", valor: 90 },
-    { rotulo: "Planejamento", valor: 85 },
-    { rotulo: "Separação de tarefas", valor: 95 },
-    { rotulo: "Cumprimento de prazos", valor: 95 },
-  ],
-  detalhes: {
-    resumo: "O sistema foi dividido em páginas, cada uma sob a responsabilidade de um integrante. Isso exige alinhamento para que as telas conversem entre si e funcionem como um único produto. O projeto foi desenvolvido com apoio de IA, porque ninguém do grupo conhecia ASP.NET, e o aprendizado principal foi trabalhar em equipe sobre uma base comum com prazo curto.",
-    etapas: [
-      {
-        titulo: "Definição do escopo",
-        descricao: "Com prazo fixo e pouco tempo de desenvolvimento, limitamos o escopo ao que seria possível entregar com qualidade em um CRUD de produtos.",
-      },
-      {
-        titulo: "Páginas por responsável",
-        descricao: "Convertemos um projeto-base do Visual Studio Code para ASP.NET com Razor Pages e atribuímos páginas e processos a cada membro. Fiquei com as páginas de cadastro e leitura dos produtos.",
-      },
-      {
-        titulo: "Entrega",
-        descricao: "Apesar das limitações de horário, o grupo entregou o sistema dentro do prazo.",
-      },
-    ],
-    tecnologias: ["Razor Pages", "ASP.NET", "HTML5", "CSS3", "JavaScript", "C#", "Trabalho em equipe", "Claude", "Gemini", "Copilot"],
-  },
-};
- 
-const uniEletronicsDesenvolvedorDeIA = {
-  ...uniEletronicsBase,
-  descricao: "CRUD de uma loja de eletrônicos em ASP.NET feito por 7 pessoas sem experiência prévia na tecnologia, desenvolvido inteiramente com apoio de IA (Claude, Gemini e Copilot) e entregue dentro do prazo.",
-  metricas: [
-    { rotulo: "Aprendizado de nova tecnologia com IA", valor: 85 },
-    { rotulo: "Trabalho em equipe", valor: 90 },
-    { rotulo: "Delimitação de escopo", valor: 85 },
-    { rotulo: "Cumprimento de prazos", valor: 95 },
-  ],
-  detalhes: {
-    resumo: "Nenhum dos sete integrantes tinha conhecimento específico em ASP.NET. A IA foi o que tornou o projeto viável no prazo, mas o resultado só saiu porque o escopo foi bem delimitado e o trabalho dividido para que cada pessoa conduzisse sua parte com os modelos de IA. Fui responsável pelo cadastro e pela leitura dos produtos.",
-    etapas: [
-      {
-        titulo: "Escopo realista",
-        descricao: "Sabendo que o grupo aprenderia a tecnologia durante o projeto, definimos um escopo que a IA e o tempo disponível conseguissem sustentar.",
-      },
-      {
-        titulo: "Cada um conduz a sua parte",
-        descricao: "Dividimos páginas e processos entre os membros, e cada um usou Claude, Gemini e Copilot para desenvolver o que lhe cabia sobre um projeto-base comum.",
-      },
-      {
-        titulo: "Entrega",
-        descricao: "O sistema foi entregue funcional dentro do prazo, mostrando que IA com planejamento e divisão de trabalho viabiliza projetos em tecnologias novas.",
-      },
-    ],
-    tecnologias: ["Claude", "Gemini", "Copilot", "ASP.NET", "Razor Pages", "C#", "SQLite", "Trabalho em equipe"],
-  },
-};
- 
-const uniEletronicsSuporteDeTI = {
-  ...uniEletronicsBase,
-  descricao: "CRUD de uma loja de eletrônicos em ASP.NET feito por 7 pessoas com limitações de hardware e de horário. A organização do grupo e a adaptação do fluxo de trabalho foram o que permitiu entregar no prazo.",
-  metricas: [
-    { rotulo: "Trabalho em equipe", valor: 90 },
-    { rotulo: "Adaptação a limitações", valor: 90 },
-    { rotulo: "Separação de tarefas", valor: 95 },
-    { rotulo: "Cumprimento de prazos", valor: 95 },
-  ],
-  detalhes: {
-    resumo: "O principal desafio foi de recursos e de organização, não só de código: vários integrantes não tinham computador capaz de rodar o Visual Studio, e o desenvolvimento era limitado ao horário de aula. Adaptamos o fluxo de trabalho, dividimos as tarefas e entregamos dentro do prazo, com apoio de IA, já que ninguém do grupo conhecia ASP.NET.",
-    etapas: [
-      {
-        titulo: "Mapeamento das limitações",
-        descricao: "Identificamos as restrições do grupo: prazo fixo, tempo de desenvolvimento limitado ao horário de aula e computadores sem capacidade para o Visual Studio. O escopo foi ajustado a essa realidade.",
-      },
-      {
-        titulo: "Adaptação do fluxo de trabalho",
-        descricao: "Partimos de um projeto já desenvolvido no Visual Studio Code, convertido para ASP.NET, e distribuímos páginas e processos entre os membros. Fiquei com o cadastro e a leitura dos produtos.",
-      },
-      {
-        titulo: "Entrega",
-        descricao: "Mesmo com as restrições, entregamos um sistema funcional dentro do prazo.",
-      },
-    ],
-    tecnologias: ["Trabalho em equipe", "Organização de tarefas", "Adaptação a limitações", "ASP.NET", "C#", "SQLite", "Visual Studio Code", "Claude", "Gemini", "Copilot"],
-  },
-};
 
-// Newsletter "Torne-se um Programador Melhor" - geral
- 
+// Newsletter "Torne-se um Programador Melhor"
+
 const torneSeUmProgramadorMelhorNewsletter = {
   tipo: "projeto",
   titulo: "Torne-se um Programador Melhor - Newsletter",
-  descricao: "Newsletter quinzenal no LinkedIn, com cerca de 250 assinantes, que ensina de forma profunda o que os cursos convencionais raramente abordam, com provas de revisão para fixar os fundamentos.",
+  descricao: "Newsletter quinzenal no LinkedIn, com cerca de 250 assinantes, que ensina de forma profunda o que os cursos convencionais raramente abordam e com provas de revisão para fixar os fundamentos.",
   media: { tipo: "video", src: VIDEOS.newsletterLinkedin },
   metricas: [
     { rotulo: "Criação de conteúdo", valor: 90 },
@@ -507,19 +434,15 @@ const torneSeUmProgramadorMelhorNewsletter = {
   },
 };
 
-// Imaginaria-Imobiliária - 3 variantes
- 
+// Imaginaria-Imobiliária
+
 const imaginariaImobiliariaBase = {
   tipo: "projeto",
   titulo: "Imaginaria-Imobiliária",
   repositorio: "https://github.com/HeMoreira/imaginaria-imobiliaria",
-  media: {
-    tipo: "video",
-    src: VIDEOS.imaginariaImobiliaria,
-    alt: "Vídeo ilustrativo do projeto",
-  },
+  media: { tipo: "video", src: VIDEOS.imaginariaImobiliaria },
 };
- 
+
 const imaginariaImobiliariaDesenvolvedor = {
   ...imaginariaImobiliariaBase,
   descricao: "Site completo de anúncio e venda de imóveis em Flask, com CRUD para administradores, autenticação, mapas com Leaflet e camadas de segurança baseadas no OWASP Top 10. Desenvolvido em 1 mês.",
@@ -530,7 +453,7 @@ const imaginariaImobiliariaDesenvolvedor = {
     { rotulo: "Documentação de processos", valor: 65 },
   ],
   detalhes: {
-    resumo: "Um sistema real, não só uma interface: autenticação de administradores, CRUD completo de imóveis, validação de endereços com mapa, e uma camada de segurança que inclui hash de senhas, proteção CSRF, rate limit com banimento temporário por IP, logs e validação de todos os formulários, com base no OWASP Top 10 completo. Cada decisão foi tomada pensando em escopo, prazo e quem usaria o sistema.",
+    resumo: "Um sistema real, não só uma interface: autenticação de administradores, CRUD completo de imóveis, validação de endereços com mapa e uma camada de segurança que inclui hash de senhas, proteção CSRF, rate limit com banimento temporário por IP, logs e validação de todos os formulários com base no OWASP Top 10 completo. Cada decisão foi tomada pensando em escopo, prazo e quem usaria o sistema.",
     etapas: [
       {
         titulo: "Escolhas técnicas conscientes",
@@ -556,7 +479,7 @@ const imaginariaImobiliariaDesenvolvedor = {
     tecnologias: ["Python", "Flask", "SQLAlchemy", "Flask-SQLAlchemy", "Flask-Migrate", "Flask-Login", "Flask-WTF", "WTForms", "Flask-Talisman", "Flask-Limiter", "Werkzeug", "Jinja2", "Leaflet", "Segurança (OWASP)", "Sistema de Logs", "Git"],
   },
 };
- 
+
 const imaginariaImobiliariaDesenvolvedorFrontend = {
   ...imaginariaImobiliariaBase,
   descricao: "Site de anúncio e venda de imóveis com interface pensada para um público mais velho: contraste cuidadoso, design simples e mapas interativos com Leaflet. Decisões de design baseadas na análise de sites semelhantes.",
@@ -567,7 +490,7 @@ const imaginariaImobiliariaDesenvolvedorFrontend = {
     { rotulo: "Mapas interativos (Leaflet)", valor: 85 },
   ],
   detalhes: {
-    resumo: "O público-alvo definiu o design. Antes de abrir o editor, analisei sites de venda de imóveis para entender quais propriedades de objetos e escolhas de design funcionam para pessoas mais velhas, e apliquei cuidados de contraste e simplicidade. O resultado é uma interface limpa e responsiva, integrada a um sistema real em Flask com templates Jinja2.",
+    resumo: "O público-alvo definiu o design. Antes de abrir o editor, analisei sites de venda de imóveis para entender as necessidades do produto e do público-alvo, aplicando cuidados de contraste e simplicidade. O resultado é uma interface limpa e responsiva, integrada a um sistema real em Flask com templates Jinja2.",
     etapas: [
       {
         titulo: "Pesquisa de design",
@@ -589,7 +512,7 @@ const imaginariaImobiliariaDesenvolvedorFrontend = {
     tecnologias: ["UX", "UI", "HTML5", "CSS3", "JavaScript", "Jinja2", "Leaflet", "Design Responsivo", "Acessibilidade e contraste", "Pesquisa de design", "Claude", "Gemini", "Git"],
   },
 };
- 
+
 const imaginariaImobiliariaDesenvolvedorDeIA = {
   ...imaginariaImobiliariaBase,
   descricao: "Site completo de anúncio e venda de imóveis desenvolvido em 1 mês com apoio de IA (Claude e Gemini): segurança em camadas, código organizado e design limpo, com as decisões de arquitetura tomadas por mim.",
@@ -623,18 +546,18 @@ const imaginariaImobiliariaDesenvolvedorDeIA = {
   },
 };
 
-// Brawl Stars Brawler Picker - 3 variantes
- 
+// Brawl Stars Brawler Picker
+
 const brawlStarsBrawlerPickerBase = {
   tipo: "projeto",
   titulo: "Brawl Stars Brawler Picker",
   repositorio: "https://github.com/HeMoreira/Brawl-Stars-Brawler-Picker",
   media: { tipo: "video", src: VIDEOS.brawlerPicker },
 };
- 
+
 const brawlStarsBrawlerPickerDesenvolvedor = {
   ...brawlStarsBrawlerPickerBase,
-  descricao: "Site em Django que compara personagens de 'Brawl Stars' e indica as melhores combinações de acordo com o mapa, aliados e inimigos, a partir de um modelo matemático baseado em características reais do jogo e dados mantidos em Excel.",
+  descricao: "Site em Django que compara personagens do jogo 'Brawl Stars' e indica as melhores combinações de acordo com o mapa, aliados e inimigos, tudo a partir de um modelo matemático baseado em características reais do jogo e dados mantidos em tabelas do Excel.",
   metricas: [
     { rotulo: "Solução de problemas", valor: 95 },
     { rotulo: "Modelagem matemática", valor: 85 },
@@ -642,7 +565,7 @@ const brawlStarsBrawlerPickerDesenvolvedor = {
     { rotulo: "Escalabilidade", valor: 70 },
   ],
   detalhes: {
-    resumo: "Cada brawler (e seus acessórios, poderes-estrela e hipercarga) é descrito por características numeradas de 0 a 10. O sistema compara as proficiências de aliados, inimigos e mapa para chegar à qualidade final de cada escolha. As definições são mantidas em Excel e um script atualiza o banco de dados a partir da planilha.",
+    resumo: "Cada brawler, poder adicional atribuído aos mesmos e mapa é descrito por características numeradas de 0 a 10. O sistema compara as proficiências de aliados, inimigos e mapa para chegar à qualidade final de cada escolha. As definições são mantidas em tabelas do Excel e um script atualiza o banco de dados a partir da planilha.",
     etapas: [
       {
         titulo: "Modelo de cálculo",
@@ -650,7 +573,7 @@ const brawlStarsBrawlerPickerDesenvolvedor = {
       },
       {
         titulo: "Dados confiáveis",
-        descricao: "Os dados vêm de características reais do jogo. Poucos detalhes foram presumidos para equilibrar o modelo, como a facilidade de acerto de projéteis considerando hitboxes maiores ou menores.",
+        descricao: "Os dados vêm de características reais do jogo. Não se trata de opinião, mas de números que descrevem cada brawler, poder adicional e mapa. O modelo matemático compara essas características para chegar a uma qualidade final.",
       },
       {
         titulo: "Excel como fonte de dados",
@@ -664,10 +587,10 @@ const brawlStarsBrawlerPickerDesenvolvedor = {
     tecnologias: ["Python", "Django", "SQLite", "pandas", "Excel", "Modelagem Matemática", "HTML5", "CSS3", "JavaScript", "Claude", "ChatGPT", "Gemini", "Git", "Github"],
   },
 };
- 
+
 const brawlStarsBrawlerPickerDesenvolvedorFrontend = {
   ...brawlStarsBrawlerPickerBase,
-  descricao: "Site que apresenta dados complexos de 'Brawl Stars' de forma clara e com estética própria, que conversa com o jogo: simples para quem quer só o resultado e detalhado para quem quer entender os números.",
+  descricao: "Site que apresenta dados complexos do jogo 'Brawl Stars' de forma clara e com estética própria, que conversa com o jogo: simples para quem quer só o resultado e detalhado para quem quer entender os números.",
   metricas: [
     { rotulo: "Design de Interfaces", valor: 95 },
     { rotulo: "Coesão visual com o tema", valor: 90 },
@@ -675,7 +598,7 @@ const brawlStarsBrawlerPickerDesenvolvedorFrontend = {
     { rotulo: "Solução de problemas", valor: 95 },
   ],
   detalhes: {
-    resumo: "O desafio de front-end foi mostrar muita informação sem poluir a tela e com uma estética coerente com o jogo. A IA gera bons designs modernos para problemas comuns, mas aqui o design moderno genérico não combinava com as imagens coloridas e cartunescas dos brawlers. Refiz o estilo para que tudo seguisse uma única identidade.",
+    resumo: "O desafio de front-end foi mostrar muita informação sem poluir a tela e com uma estética coerente com o jogo. A IA gera bons designs modernos para problemas comuns, mas aqui o design moderno genérico não combinava com as imagens coloridas e cartunescas dos brawlers. Refiz o estilo para que tudo seguisse uma única identidade visual.",
     etapas: [
       {
         titulo: "Informação sem poluição",
@@ -697,10 +620,10 @@ const brawlStarsBrawlerPickerDesenvolvedorFrontend = {
     tecnologias: ["UX", "UI", "HTML5", "CSS3", "JavaScript", "Design coeso com o tema", "Organização da informação", "Claude", "ChatGPT", "Gemini", "Git", "Github"],
   },
 };
- 
+
 const brawlStarsBrawlerPickerDesenvolvedorDeIA = {
   ...brawlStarsBrawlerPickerBase,
-  descricao: "Site em Django que combina um modelo matemático próprio e dados em Excel para sugerir combinações de 'Brawl Stars'. Um projeto em que a IA ajudou na execução, mas a lógica, o equilíbrio das fórmulas e a estética exigiram decisões minhas.",
+  descricao: "Site em Django que combina um modelo matemático próprio e dados em Excel para sugerir combinações no jogo 'Brawl Stars'. Um projeto em que a IA ajudou na execução, mas a lógica, o equilíbrio das fórmulas e a estética exigiram decisões minhas.",
   metricas: [
     { rotulo: "Solução de problemas", valor: 95 },
     { rotulo: "Modelagem matemática", valor: 85 },
@@ -731,14 +654,14 @@ const brawlStarsBrawlerPickerDesenvolvedorDeIA = {
   },
 };
 
-// Professor de Python - geral e SuporteDeTI
- 
+// Professor de Python
+
 const professorPythonBase = {
   tipo: "experiencia",
   titulo: "Professor de Python",
   media: { tipo: "video", src: VIDEOS.professorPython },
 };
- 
+
 const professorPython = {
   ...professorPythonBase,
   descricao: "Entre agosto de 2025 e fevereiro de 2026, fui professor particular de Python para amigos e conhecidos, com aulas pensadas para quem estava começando, o que me deu experiência real com comunicação clara e didática.",
@@ -767,7 +690,7 @@ const professorPython = {
     tecnologias: ["Python", "PBL (Problem-Based Learning)", "PowerPoint", "Canva", "Documentação", "Didática e comunicação"],
   },
 };
- 
+
 const professorPythonSuporteDeTI = {
   ...professorPythonBase,
   descricao: "Entre agosto de 2025 e fevereiro de 2026, dei aulas particulares de Python para conhecidos, a maioria acima de 40 anos, incluindo a orientação de como instalar e configurar os softwares usados no curso.",
@@ -798,13 +721,13 @@ const professorPythonSuporteDeTI = {
 };
 
 // Crazy Chess 2.0 (refatoração da versão de 2025, que aparece mais abaixo)
- 
+
 const crazyChessBase = {
   tipo: "projeto",
   repositorio: "https://github.com/HeMoreira/Crazy-Chess",
   media: { tipo: "video", src: VIDEOS.crazyChess },
 };
- 
+
 const crazyChess2 = {
   ...crazyChessBase,
   titulo: "Crazy Chess 2.0",
@@ -836,15 +759,15 @@ const crazyChess2 = {
 };
 
 // 2025
- 
-// Formação Técnico em Informática (FIOCRUZ) - 4 variantes
- 
+
+// Formação Técnico em Informática (FIOCRUZ)
+
 const formacaoTecnicoEmInformaticaBase = {
   tipo: "experiencia",
   titulo: "Formação Técnico em Informática",
   media: { tipo: "imagem", src: "projetos/formacao_tecnico_informatica.webp" },
 };
- 
+
 const formacaoTecnicoEmInformaticaDesenvolvedor = {
   ...formacaoTecnicoEmInformaticaBase,
   descricao: "Curso técnico de informática na FIOCRUZ, com formação em lógica de programação e algoritmos (Python), desenvolvimento web (HTML, CSS e JavaScript), banco de dados com SQL e análise de sistemas.",
@@ -859,7 +782,7 @@ const formacaoTecnicoEmInformaticaDesenvolvedor = {
     tecnologias: ["Lógica de Programação e Algoritmos", "Python", "Programação Orientada a Objetos", "HTML5", "CSS3", "JavaScript", "Banco de Dados e SQL", "Modelagem de Dados", "Análise de Sistemas", "Levantamento de requisitos"],
   },
 };
- 
+
 const formacaoTecnicoEmInformaticaDesenvolvedorFrontend = {
   ...formacaoTecnicoEmInformaticaBase,
   descricao: "Curso técnico de informática na FIOCRUZ, com formação em desenvolvimento web e interfaces gráficas (HTML, CSS e JavaScript), apoiada por lógica de programação e análise de requisitos.",
@@ -874,7 +797,7 @@ const formacaoTecnicoEmInformaticaDesenvolvedorFrontend = {
     tecnologias: ["Desenvolvimento Web", "HTML5", "CSS3", "JavaScript", "Interfaces gráficas", "Lógica de Programação e Algoritmos", "Análise de Sistemas", "Levantamento de requisitos"],
   },
 };
- 
+
 const formacaoTecnicoEmInformaticaDesenvolvedorDeIA = {
   ...formacaoTecnicoEmInformaticaBase,
   descricao: "Curso técnico de informática na FIOCRUZ que me deu a base de lógica, algoritmos, banco de dados e segurança que hoje uso para planejar o trabalho com IA e revisar o que ela gera.",
@@ -889,7 +812,7 @@ const formacaoTecnicoEmInformaticaDesenvolvedorDeIA = {
     tecnologias: ["Lógica de Programação e Algoritmos", "Python", "Banco de Dados e SQL", "Análise de Sistemas", "Levantamento de requisitos", "Segurança da Informação"],
   },
 };
- 
+
 const formacaoTecnicoEmInformaticaSuporteDeTI = {
   ...formacaoTecnicoEmInformaticaBase,
   descricao: "Curso técnico de informática na FIOCRUZ com foco em montagem e manutenção de computadores, sistemas operacionais Windows e Linux, redes, segurança da informação e atendimento ao cliente.",
@@ -905,8 +828,8 @@ const formacaoTecnicoEmInformaticaSuporteDeTI = {
   },
 };
 
-// Projetos pequenos de 2025 (apenas versão geral)
- 
+// Projetos pequenos de 2025
+
 const consultationStation = {
   tipo: "projeto",
   titulo: "Consultation Station",
@@ -924,11 +847,11 @@ const consultationStation = {
     tecnologias: ["Django", "Python", "SQLite", "HTML5", "CSS3", "Git", "Github"],
   },
 };
- 
+
 const aiTests = {
   tipo: "projeto",
   titulo: "AI-Tests",
-  descricao: "Avaliação de 2025 que comparou Claude, Gemini, Copilot, ChatGPT e DeepSeek com critérios padronizados e resultados documentados. O valor está na iniciativa e no método, já que os dados de hoje estão desatualizados.",
+  descricao: "Avaliação de 2025 que comparou Claude, Gemini, Copilot, ChatGPT e DeepSeek com critérios padronizados e resultados documentados. Hoje, os dados estão desatualizados, mas sigo a ideia de avaliar e testar a capacidade de LLMs no meu dia a dia até hoje.",
   repositorio: "https://github.com/HeMoreira/AI-Tests",
   media: { tipo: "video", src: VIDEOS.aiTests, alt: "Vídeo ilustrativo do projeto" },
   metricas: [
@@ -960,7 +883,7 @@ const aiTests = {
     tecnologias: ["Claude", "Gemini", "ChatGPT", "Copilot", "DeepSeek", "Django", "Trello", "Word", "PowerPoint", "Canva", "Documentação"],
   },
 };
- 
+
 const djangoMango = {
   tipo: "projeto",
   titulo: "Django Mango",
@@ -978,16 +901,16 @@ const djangoMango = {
     tecnologias: ["Django", "Python", "SQLite", "HTML5", "CSS3", "Testes", "Git", "Github"],
   },
 };
- 
+
 const crazyChess1 = {
   ...crazyChessBase,
   titulo: "Crazy Chess",
-  descricao: "Jogo de xadrez em Python no console, com movimentação de peças, xeque, xeque-mate, empate, afogamento, promoção de peão e roque. Um projeto de 2025 para treinar lógica de programação, algoritmos e orientação a objetos.",
+  descricao: "Jogo de xadrez em Python no console, com movimentação de peças, xeque, xeque-mate, empate, afogamento, promoção de peão e roque. Um projeto feito para treinar lógica de programação e conceitos de orientação a objetos.",
   metricas: [
     { rotulo: "Lógica de Programação", valor: 85 },
     { rotulo: "Modelagem de regras", valor: 80 },
-    { rotulo: "Algoritmos", valor: 50 },
-    { rotulo: "Limpeza de Código", valor: 45 },
+    { rotulo: "Limpeza de Código", valor: 50 },
+    { rotulo: "Programação OO", valor: 80 },
   ],
   detalhes: {
     resumo: "Projeto em que levei meus conhecimentos de Python no console a um nível mais complexo, implementando as regras do xadrez completas. Funcionou, mas o código ficou desorganizado, o que motivou a refatoração que deu origem ao Crazy Chess 2.0.",
@@ -1012,7 +935,7 @@ const crazyChess1 = {
     tecnologias: ["Python", "Lógica de Programação", "Orientação a Objetos", "Documentação", "Git", "Github"],
   },
 };
- 
+
 const flaskTask = {
   tipo: "projeto",
   titulo: "Flask Task",
@@ -1030,11 +953,11 @@ const flaskTask = {
     tecnologias: ["Flask", "Jinja2", "Python", "SQLAlchemy", "HTML5", "CSS3", "Git", "Github"],
   },
 };
- 
+
 const tabelaDeBrawlersExcel = {
   tipo: "projeto",
   titulo: "Tabela de Brawlers no Excel",
-  descricao: "Planilha de 2025 com todos os brawlers de 'Brawl Stars' que calcula a melhor combinação para cada mapa, considerando as habilidades de cada personagem e as características do mapa.",
+  descricao: "Planilha de 2025 com todos os personagens do jogo 'Brawl Stars' que calcula a melhor combinação para cada mapa, considerando as habilidades de cada personagem e as características do mapa.",
   media: { tipo: "video", src: VIDEOS.tabelaDeBrawlersExcel },
   metricas: [
     { rotulo: "Análise de Dados", valor: 85 },
@@ -1043,11 +966,10 @@ const tabelaDeBrawlersExcel = {
     { rotulo: "Matemática", valor: 75 },
   ],
   detalhes: {
-    resumo: "Projeto para praticar análise de dados e cálculos matemáticos no Excel, usando fórmulas e funções para calcular a melhor combinação de brawlers por mapa.",
+    resumo: "Projeto para praticar análise de dados e cálculos matemáticos no Excel, usando fórmulas e funções para calcular a melhor combinação de brawlers por mapa. Apesar do projeto ter funcionado como prática para o Excel, não fiquei satisfeito com os resultados visuais e lógicos, o que originou Brawl-Stars-Brawler-Picker no ano seguinte.",
     tecnologias: ["Excel", "Análise de Dados", "Matemática", "Cálculo de Combinações"],
   },
 };
-
 
 export const CATALOGO = {
   "formacao-analise-e-desenvolvimento-de-sistemas-desenvolvedor": formacaoAnaliseDesenvolvimentoSistemasDesenvolvedor,
@@ -1055,19 +977,18 @@ export const CATALOGO = {
   "formacao-analise-e-desenvolvimento-de-sistemas-de-ia": formacaoAnaliseDesenvolvimentoSistemasDesenvolvedorDeIA,
   "formacao-analise-e-desenvolvimento-de-sistemas-suporte-de-ti": formacaoAnaliseDesenvolvimentoSistemasSuporteDeTI,
 
-  "meu-portifolio-online": meuPortifolioOnlineDesenvolvedor,
+  "meu-portifolio-online-desenvolvedor": meuPortifolioOnlineDesenvolvedor,
   "meu-portifolio-online-desenvolvedor-frontend": meuPortifolioOnlineDesenvolvedorFrontend,
   "meu-portifolio-online-desenvolvedor-de-ia": meuPortifolioOnlineDesenvolvedorDeIA,
   "meu-portifolio-online-suporte-de-ti": meuPortifolioOnlineSuporteDeTI,
 
-  "exam-flow-automation": examFlowAutomationDesenvolvedor,
+  "rede-enois": redeEnois,
+
+  "exam-flow-automation-desenvolvedor": examFlowAutomationDesenvolvedor,
   "exam-flow-automation-desenvolvedor-de-ia": examFlowAutomationDesenvolvedorDeIA,
   "exam-flow-automation-suporte-de-ti": examFlowAutomationSuporteDeTI,
 
-  "uni-eletronics": uniEletronicsDesenvolvedor,
-  "uni-eletronics-desenvolvedor-frontend": uniEletronicsDesenvolvedorFrontend,
-  "uni-eletronics-desenvolvedor-de-ia": uniEletronicsDesenvolvedorDeIA,
-  "uni-eletronics-suporte-de-ti": uniEletronicsSuporteDeTI,
+  "uni-eletronics": uniEletronics,
 
   "torne-se-um-programador-melhor-newsletter": torneSeUmProgramadorMelhorNewsletter,
 
