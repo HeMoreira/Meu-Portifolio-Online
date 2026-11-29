@@ -8,14 +8,14 @@
 
      figure.media[data-media][data-media-role="platform"]        ← 3+ áreas de currículo
        div.media__content > svg.block-art--platform (orbe)
-       div.media__layer[data-layer="interaction"]                ← hitboxes (etapa 2)
+       div.media__layer[data-layer="interaction"]                ← hitboxes (platforms.js)
 
      div.egg__photo[data-media="foto"][data-media-role="intro"]  ← a foto do easter egg (1ª plataforma)
        div.egg__trigger > svg.block-art--intro
        div.game-intro[data-slot="intro"]                         ← NOVO: introdução
          span[data-slot="player-spawn"]                          ← ponto de saída do jogador real
          svg.game-intro__character + p.game-intro__prompt "Press Enter"
-       div.media__layer[data-layer="interaction"]                ← hitboxes (etapa 2)
+       div.media__layer[data-layer="interaction"]                ← hitboxes (platforms.js)
 
    Atributos: data-media-role ("intro"|"platform") e data-media-index (ordem de cima
    para baixo) em cada bloco. As hitboxes NÃO ficam aqui: platforms.js as calcula a
@@ -44,7 +44,7 @@ function createIntro() {
   return h(
     "div",
     { class: "game-intro", "data-slot": "intro", tabindex: "-1" },
-    // âncora onde o personagem real surgirá (topo do bloco); vazia nesta etapa
+    // âncora onde o personagem real surgirá (topo do bloco)
     h("span", { class: "game-intro__spawn", "data-slot": "player-spawn" }),
     h("div", { class: "game-intro__stage" }, character, prompt),
   );

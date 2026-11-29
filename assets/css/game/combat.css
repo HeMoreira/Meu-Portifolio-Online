@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Modo secreto — etapa 3: inimigos, feixes/luzes, região final, modal de fim,
+   Modo secreto — combate: inimigos, feixes/luzes, região final, modal de fim,
    orbe coletado. Sob demanda (loader.js); removido ao sair.
 
    Camadas (z-index) — a ordem entre elas é intencional:

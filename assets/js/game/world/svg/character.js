@@ -2,7 +2,7 @@
    Personagem da introdução — sprite pixel art 14×18 desenhado com rects.
    Cada letra do mapa é uma classe de cor (.px-*), definida no CSS do modo
    secreto a partir de accent-fill / accent-detail / neutros.
-   (O personagem JOGÁVEL, 32×32 com spritesheet, entra na etapa 2.)
+   (O personagem JOGÁVEL, 32×32 com spritesheet, é o de player.js.)
    ========================================================================== */
 import { svg, pathFromPixels } from "./pixel.js";
 

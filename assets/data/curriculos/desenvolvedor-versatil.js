@@ -1,112 +1,96 @@
-/* Currículo: Desenvolvedor Full Stack — só conteúdo. Marcadores [Exemplo] = substituir. */
+/* Currículo: Desenvolvedor Versátil — só conteúdo. */
 import { PERFIL, contatos } from "../perfil.js";
+import { criarAnos } from "../projetos.js";
+import { criarCertificacoes } from "../certificacoes.js";
+import { criarCompetencias } from "../competencias.js";
 
 export default {
-  perfil: { ...PERFIL, funcao: "Desenvolvedor Full Stack" },
+  perfil: { ...PERFIL, funcao: "Desenvolvedor Versátil" },
 
   sobre: {
     paragrafos: [
-      "Esta rota ainda não foi implementada. As informações presentes nessa página são genéricas e não representam experiências reais.",
+      "Estudante do 3º semestre da graduação em Análise e Desenvolvimento de Sistemas, sou formado como técnico em informática na Fundação Oswaldo Cruz e estou aberto a oportunidades como estagiário ou Júnior na área de Desenvolvimento de Sistemas, em funções de back-end, front-end ou full stack.",
+      "Possuo conhecimento variado na área de desenvolvimento, o que inclui lógica de programação e algoritmos; Programação orientada a objetos; Python (Django e Flask) e C# (ASP.NET); Bancos de dados e SQL; HTML5, CSS3 e Javascript; Segurança de aplicações; Testes automatizados; Versionamento de código e trabalho em equipe com Git/Github; Prompt Engineering e uso de LLMs no fluxo de trabalho e muito mais.",
+      "Possuo ainda uma grande bagagem como operador de agentes de IA generativa e suporte de TI, além de estar sempre disposto a usar meu repertório para aprender algo novo, o que me permite transitar entre diferentes partes de um sistema e entregar com eficiência.",
     ],
-    links: contatos("email", "github", "linkedin"),
+    links: contatos("email", "linkedin", "github"),
   },
 
   competencias: {
-    intro: "Visão do produto inteiro, da tela ao servidor.",
-    itens: [
-      {
-        titulo: "Front-end",
-        descricao: "Interfaces responsivas e acessíveis, integradas a APIs com tratamento de estados e erros.",
-        imagem: "competencias/interface.svg",
-        relacao: { tipo: "projeto", id: "painel-administrativo" },
-      },
-      {
-        titulo: "Back-end e APIs",
-        descricao: "Serviços com autenticação, regras de negócio claras e contratos bem documentados.",
-        imagem: "competencias/servidor.svg",
-        relacao: { tipo: "projeto", id: "plataforma-de-tarefas" },
-      },
-      {
-        titulo: "Bancos de dados",
-        descricao: "Modelagem relacional, consultas e migrações para sustentar o produto.",
-        imagem: "competencias/banco-de-dados.svg",
-        relacao: { tipo: "certificacao", id: "bancos-relacionais" },
-      },
-      {
-        titulo: "Entrega e deploy",
-        descricao: "Publicação automatizada e monitoramento básico para manter o produto no ar.",
-        imagem: "competencias/nuvem.svg",
-        relacao: { tipo: "certificacao", id: "entrega-continua" },
-      },
-    ],
+    intro: "Competências relacionadas ao meu trabalho com desenvolvimento de sistemas em geral.",
+    // Só ids do catálogo (assets/data/competencias.js), na ordem de exibição.
+    itens: criarCompetencias([
+      "engenharia-de-software",
+      "desenvolvimento-web-desenvolvedor",
+      "banco-de-dados-desenvolvedor",
+      "seguranca-e-qualidade-desenvolvedor",
+      "versionamento-e-colaboracao",
+      "prompt-engineering-desenvolvedor",
+      "automacao-e-integracoes-desenvolvedor",
+      "pesquisa-informacao-desenvolvedor",
+      "performance-manutencao-desenvolvedor",
+      "ferramentas-de-desenvolvimento",
+      "desenvolvimento-assistido-por-ia-desenvolvedor",
+      "agentes-multiagente-desenvolvedor",
+      "avaliacao-ia-desenvolvedor",
+      "analise-dados-desenvolvedor",
+
+      "hardware-diagnostico",
+      "sistemas-redes-seguranca",
+      "agentes-multiagente",
+      "devops-agil",
+      "ferramentas-escritorio",
+      "ingles-intermediario",
+    ]),
   },
 
   projetos: {
-    intro: "Aplicações completas, do banco de dados à interface.",
-    itens: [
-      {
-        id: "plataforma-de-tarefas",
-        titulo: "[Exemplo] Plataforma de gestão de tarefas",
-        descricao:
-          "Aplicação web para organizar tarefas em equipe, com quadros, prazos e notificações. Inclui autenticação, API própria e interface responsiva, cobrindo todo o ciclo de desenvolvimento.",
-        repositorio: null, // PLACEHOLDER: URL do repositório
-        media: { tipo: "imagem", src: "projetos/placeholder.svg", alt: "Imagem ilustrativa do projeto (substituir)" },
-        metricas: [
-          { rotulo: "Front-end", valor: 90 },
-          { rotulo: "Back-end", valor: 88 },
-          { rotulo: "Banco de dados", valor: 85 },
-          { rotulo: "Deploy", valor: 75 },
-        ],
-        detalhes: {
-          resumo: "Descrição complementar do projeto (substituir): arquitetura geral e principais decisões.",
-          etapas: [
-            { titulo: "Requisitos", descricao: "Histórias de usuário e escopo da primeira versão." },
-            { titulo: "Modelagem e API", descricao: "Banco de dados e contratos entre front e back." },
-            { titulo: "Interface", descricao: "Telas, estados e integração com a API." },
-            { titulo: "Publicação", descricao: "Pipeline de deploy e monitoramento." },
-          ],
-          tecnologias: ["JavaScript", "Node.js", "SQL", "HTML5", "CSS3", "Docker"],
-        },
+    intro: "Sistemas completos, automações e jogos que mostram minha versatilidade na prática.",
+    // Cada ano lista só os ids do catálogo (assets/data/projetos.js), na ordem de exibição.
+    anos: criarAnos({
+      2023: {
+        imagem: "exibicao_anos/fiocruz.jpeg",
+        itens: ["formacao-tecnico-em-informatica-desenvolvedor"],
       },
-      {
-        id: "painel-administrativo",
-        titulo: "[Exemplo] Painel administrativo com relatórios",
-        descricao:
-          "Painel com autenticação por perfis, tabelas filtráveis e exportação de relatórios, integrado a uma API de dados.",
-        repositorio: null, // PLACEHOLDER
-        media: { tipo: "imagem", src: "projetos/placeholder.svg", alt: "Imagem ilustrativa do projeto (substituir)" },
-        metricas: [
-          { rotulo: "Usabilidade", valor: 88 },
-          { rotulo: "Cobertura de testes", valor: 68 },
-          { rotulo: "Desempenho das consultas", valor: 82 },
-          { rotulo: "Acessibilidade", valor: 92 },
-        ],
-        detalhes: {
-          resumo: "Descrição complementar do projeto (substituir).",
-          etapas: ["Perfis e permissões", "Tabelas e filtros", "Relatórios"],
-          tecnologias: ["JavaScript", "REST", "SQL", "Acessibilidade"],
-        },
+      2024: {
+        imagem: "exibicao_anos/fiocruz.jpeg",
+        itens: ["formacao-tecnico-em-informatica-desenvolvedor"],
       },
-    ],
+      2025: {
+        imagem: "exibicao_anos/fiocruz.jpeg",
+        itens: [
+          "formacao-tecnico-em-informatica-desenvolvedor", 
+          "consultation-station", 
+          "django-mango", 
+          "flask-task", 
+          "crazy-chess"
+        ],
+      },
+      2026: {
+        itens: [
+          "formacao-analise-e-desenvolvimento-de-sistemas-desenvolvedor",
+          "meu-portifolio-online-desenvolvedor",
+          "rede-enois",
+          "exam-flow-automation-desenvolvedor",
+          "imaginaria-imobiliaria-desenvolvedor",
+          "brawl-stars-brawler-picker-desenvolvedor",
+          "uni-eletronics",
+          "crazy-chess-2.0",
+        ],
+      },
+    }),
   },
 
   certificacoes: {
-    intro: "Cursos e certificados que sustentam o perfil full stack.",
-    itens: [
-      {
-        id: "bancos-relacionais",
-        titulo: "[Exemplo] Bancos de dados relacionais",
-        descricao: "Instituição, carga horária e ano de conclusão (substituir).",
-        imagem: "certificacoes/placeholder.svg",
-        imagemAlt: "Imagem ilustrativa de certificado (substituir)",
-      },
-      {
-        id: "entrega-continua",
-        titulo: "[Exemplo] Entrega contínua e DevOps básico",
-        descricao: "Instituição, carga horária e ano de conclusão (substituir).",
-        imagem: "certificacoes/placeholder.svg",
-        imagemAlt: "Imagem ilustrativa de certificado (substituir)",
-      },
-    ],
+    intro: "Formações e certificados relevantes para a área.",
+    // Só ids do catálogo (assets/data/certificacoes.js), na ordem de exibição.
+    itens: criarCertificacoes([
+      "fundamentos-de-ti",
+      "tecnico-de-informatica",
+      "devops-e-agile-culture",
+      "agentes-autonomos",
+      "ef-set-ingles",
+      "cursa-excel",
+    ]),
   },
 };

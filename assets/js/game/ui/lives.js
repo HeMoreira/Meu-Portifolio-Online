@@ -1,8 +1,8 @@
 /* ==========================================================================
    Interface de vidas — canto superior esquerdo (abaixo do cabeçalho fixo).
 
-   Só LÊ o estado (state.lives / state.maxLives): quem muda as vidas (combate,
-   etapa 3) faz state.set({ lives }) — ou game.setLives(n) — e esta interface
+   Só LÊ o estado (state.lives / state.maxLives): quem muda as vidas (combate)
+   faz state.set({ lives }) — ou game.setLives(n) — e esta interface
    reage. Não conhece física nem personagem.
 
    Corações de EXATAMENTE 16×16 px (SVG 16×16, 1 pixel de arte = 1 px de CSS),

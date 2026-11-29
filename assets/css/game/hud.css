@@ -1,7 +1,6 @@
 /* ==========================================================================
    Modo secreto — controles do jogo (HUD). Sob demanda.
    Reaproveita .btn (neutralizado em pixel-ui.css); aqui só o posicionamento.
-   Etapa 2: o botão de instruções e o popup entram neste contêiner.
    ========================================================================== */
 
 .game-hud {

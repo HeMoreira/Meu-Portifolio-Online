@@ -86,7 +86,7 @@ export function createEggMarkup({ foto, nome, legenda }) {
           }),
           h("span", { class: "egg__tint", "aria-hidden": "true" }),
         ),
-        // Camada de interação reservada para as hitboxes futuras (inativa)
+        // Camada de interação do modo secreto (inativa até o jogo habilitá-la)
         h("div", {
           class: "media__layer",
           "data-layer": "interaction",

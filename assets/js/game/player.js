@@ -23,7 +23,7 @@
    saltos por "viagem"; aterrissar numa plataforma os restaura. Sair de uma borda
    sem pular consome o primeiro: no ar resta só o salto duplo.
 
-   ETAPA 3:
+   FIM DE PARTIDA:
      dead   die(): hitbox desligada (hitbox === null), sem colisão com plataformas,
             gravidade continua — o corpo permanece no DOM e cai para fora da área.
      gone   vanish(): some ao entrar na região final.
@@ -279,7 +279,7 @@ export function createPlayer({ world, input, emitter, container, sheetUrl }) {
       return { y: lerp(body.prevY, body.y, alpha) + body.height / 2, vy: body.vy };
     },
 
-    /** Dano (usado pela etapa 3). Retorna false se já estiver invulnerável ou fora de jogo. */
+    /** Dano (match.js). Retorna false se já estiver invulnerável ou fora de jogo. */
     hurt({ fromX = null } = {}) {
       if (mode !== MODES.ACTIVE || invulnerable > 0 || damageTimer > 0) return false;
       damageTimer = DAMAGE.duration;

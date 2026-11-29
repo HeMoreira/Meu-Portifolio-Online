@@ -1,7 +1,7 @@
 /* ==========================================================================
    Gerenciamento de estado do jogo — um store mínimo e observável.
    Sem dependências e sem DOM, exceto o reflexo da fase em <html data-game-phase>
-   (útil para CSS). A etapa 2 acrescenta campos (jogador, câmera…) sem mudar a API.
+   (útil para CSS).
    ========================================================================== */
 
 /**

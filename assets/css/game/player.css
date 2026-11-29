@@ -28,7 +28,7 @@
   will-change: transform;
 }
 
-/* invulnerabilidade (etapa 3): pisca em passos */
+/* invulnerabilidade: pisca em passos */
 .game-player[data-invulnerable] {
   animation: player-blink 0.24s steps(1, end) infinite;
 }

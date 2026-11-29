@@ -32,10 +32,6 @@
                 └──────────────── reset() (Jogar novamente, sob o pulso longo) ◄─────────┘
    O laço (único rAF) só é registrado quando o jogo COMEÇA e é REMOVIDO quando a
    partida termina: na introdução e no modal não há física nem rAF do jogo rodando.
-
-   Etapa 4 (polimento): ganchos prontos — eventos do emitter (land, score, player:jump,
-   player:life-lost, enemy:attack, enemy:hit, match:end), camera.targetFor()/setY(),
-   fx (canvas) para partículas, data-outcome no modal.
    ========================================================================== */
 import { loadResources } from "./loader.js";
 import { createGameState, PHASES } from "./state.js";
@@ -272,7 +268,7 @@ export function mountGame(resources, { onExitRequest, onRestartRequest = () => {
     reset,
     /** Devolve o foco ao bloco de introdução (chamar DEPOIS da transição: durante ela a página está inert). */
     focusIntro,
-    /** Vidas (a etapa 3 chama isto ao detectar dano). */
+    /** Define as vidas (limitadas a 0…maxLives). */
     setLives(value) {
       state.set({ lives: Math.max(0, Math.min(value, state.get().maxLives)) });
     },

@@ -82,7 +82,7 @@
   border-radius: var(--radius-sm);
 }
 
-/* Camada de interação reservada (hitboxes futuras). Cobre a mídia, não captura
+/* Camada de interação do modo secreto (hitboxes). Cobre a mídia, não captura
    eventos enquanto estiver inativa e acompanha a mídia em qualquer movimento. */
 .media__layer {
   position: absolute;
@@ -98,8 +98,7 @@
 /* ---------- Animação sutil: duas variações, nunca em fase ----------
    esquerda: sobe devagar e inclina para a esquerda (7s)
    direita:  desce devagar e inclina para a direita (9s, defasada)
-   Mídias adjacentes alternam de lado, então nunca repetem o mesmo movimento.
-   (Para o modo secreto futuro: [data-secret-mode] .media { animation: none }.) */
+   Mídias adjacentes alternam de lado, então nunca repetem o mesmo movimento. */
 @media (prefers-reduced-motion: no-preference) {
   .media[data-side="left"] {
     animation: media-drift-left 6s ease-in-out infinite alternate;

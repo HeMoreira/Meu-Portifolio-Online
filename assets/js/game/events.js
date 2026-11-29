@@ -2,7 +2,7 @@
    Emissor de eventos do jogo — pub/sub mínimo, sem DOM.
 
    É o canal entre sistemas independentes (física → personagem → interface →
-   estado). A etapa 3 usa os mesmos eventos para inimigos, colisões e dano.
+   estado), inclusive inimigos, colisões e dano.
 
    Eventos emitidos hoje (detail entre chaves):
      land            { body, platform, speed }   um corpo aterrissou numa plataforma

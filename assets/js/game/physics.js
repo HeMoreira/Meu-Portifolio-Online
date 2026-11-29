@@ -9,7 +9,7 @@
    • Colisão "one-way": só se aterrissa POR CIMA. Um corpo que desce com a base
      acima do topo da plataforma no passo anterior e abaixo dele no atual pousa;
      por baixo e pelos lados é atravessável (dá para saltar "através" do bloco).
-   • Corpos genéricos: qualquer entidade (jogador, inimigos da etapa 3) é um
+   • Corpos genéricos: qualquer entidade (jogador, inimigos) é um
      { x, y, width, height, vx, vy, ... } registrado com addBody().
    ========================================================================== */
 import { PHYSICS } from "./config.js";
@@ -116,7 +116,7 @@ export function createWorld({ emitter, config = PHYSICS }) {
     step(dt) {
       for (const body of bodies) if (body.active) stepBody(body, dt);
     },
-    /** Corpos cuja caixa intersecta `rect` (etapa 3: feixes, inimigos). */
+    /** Corpos cuja caixa intersecta `rect` (feixes, inimigos). */
     query(rect, predicate = () => true) {
       return [...bodies].filter((body) => body.active && overlaps(body, rect) && predicate(body));
     },
