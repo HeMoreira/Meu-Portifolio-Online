@@ -20,13 +20,13 @@ export default {
     intro: "Competências relacionadas ao meu trabalho como desenvolvedor front-end.",
     // Só ids do catálogo (assets/data/competencias.js), na ordem de exibição.
     itens: criarCompetencias([
-      "desenvolvimento-web-desenvolvedor-frontend",
       "versionamento-e-colaboracao",
-      "ferramentas-de-desenvolvimento",
       "interfaces-front-end",
       "design-acessibilidade-desenvolvedor-frontend",
-      "pesquisa-informacao-desenvolvedor-frontend",
       "performance-manutencao-desenvolvedor-front-end",
+      "desenvolvimento-web-desenvolvedor-frontend",
+      "ferramentas-de-desenvolvimento",
+      "pesquisa-informacao-desenvolvedor-frontend",
       "prompt-engineering-desenvolvedor-front-end",
       "avaliacao-ia-desenvolvedor-frontend",
 

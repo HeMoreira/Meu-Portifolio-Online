@@ -21,15 +21,15 @@ export default {
     // Só ids do catálogo (assets/data/competencias.js), na ordem de exibição.
     itens: criarCompetencias([
       "versionamento-e-colaboracao-suporte-de-ti",
-      "automacao-e-integracoes-suporte-de-ti",
       "comunicacao-didatica-suporte-de-ti",
       "suporte-usuario-suporte-de-ti",
-
       "hardware-diagnostico",
+      
+      "automacao-e-integracoes-suporte-de-ti",
       "sistemas-redes-seguranca",
-      "agentes-multiagente",
-      "devops-agil",
       "ferramentas-escritorio",
+      "devops-agil",
+      "agentes-multiagente",
       "ingles-intermediario",
     ]),
   },
