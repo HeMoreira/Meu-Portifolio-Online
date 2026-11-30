@@ -239,3 +239,85 @@ test("vídeo: botão amplia e reduz; o conteúdo do card volta", async () => {
   assert.match(botao.textContent, /Ampliar vídeo/);
   pg.close();
 });
+
+suite("projetos: navegação por link (regressão do card deslocado)");
+
+/* Bug original: um link (#projeto-…) que levava o carrossel PARA A DIREITA deixava o card
+   central fora do palco (muito à esquerda, cortado). Causa: scrollIntoView() rolava o palco
+   (overflow: hidden) lateralmente enquanto o card ainda estava deslocado por translateX.
+   Para a esquerda o erro não aparecia porque scrollLeft não pode ser negativo. */
+
+/** O palco não rolou e o card central está inteiro dentro dele. */
+function assertCentralNoPalco(pg, contexto) {
+  const palco = pg.q(".carrossel__palco");
+  const central = pg.q('.carrossel__item[data-o="0"]');
+  assert.equal(palco.scrollLeft, 0, `${contexto}: o palco foi rolado lateralmente`);
+  const p = palco.getBoundingClientRect();
+  const c = central.getBoundingClientRect();
+  assert.ok(c.left >= p.left - 1 && c.right <= p.right + 1, `${contexto}: card central fora do palco (card ${Math.round(c.left)}–${Math.round(c.right)}, palco ${Math.round(p.left)}–${Math.round(p.right)})`);
+  assert.near(c.left + c.width / 2, p.left + p.width / 2, 2, `${contexto}: card central fora do centro:`);
+}
+
+test("link que leva o carrossel para a direita ou para a esquerda mantém o card central no lugar (celular, metade do desktop e desktop)", async () => {
+  // #projeto-p1 abre 2025 com p1 no centro; a ordem do ano é p1, e2, p3, e4, p5, e6
+  const trajeto = ["p3", "e4", "p5", "e2", "p1", "p5", "p3"]; // direita (+2, +1, +1), esquerda (-3), esquerda (-1), -2 (volta pelo caminho curto), direita
+  for (const width of [375, 700, 1000, 1400]) {
+    const pg = await abrir("../styleguide/index.html#projeto-p1", { width, height: 800 });
+    await sleep(700);
+    assertCentralNoPalco(pg, `${width}px, inicial`);
+    for (const id of trajeto) {
+      pg.frame.contentWindow.location.hash = `#projeto-${id}`;
+      await waitFor(() => pg.q('.carrossel__item[data-o="0"] > .projeto')?.id === `projeto-${id}`, { label: `${id} no centro (${width}px)` });
+      await sleep(700); // fim da transição (0,5 s)
+      assertCentralNoPalco(pg, `${width}px → ${id}`);
+    }
+    pg.close();
+  }
+});
+
+test("clicar num link de competência (âncora real) também não desloca o palco", async () => {
+  for (const width of [375, 700]) {
+    const pg = await abrir("../styleguide/index.html#projeto-p1", { width, height: 800 });
+    await sleep(500);
+    const a = pg.doc.createElement("a");
+    a.href = "#projeto-p3";
+    a.textContent = "ir";
+    pg.q("#competencias").append(a);
+    a.click();
+    await waitFor(() => pg.q('.carrossel__item[data-o="0"] > .projeto')?.id === "projeto-p3", { label: "p3 no centro" });
+    await sleep(700);
+    assertCentralNoPalco(pg, `${width}px, clique`);
+    assert.equal(pg.doc.activeElement?.id, "projeto-p3", "o foco deveria ir para o card de destino");
+    pg.close();
+  }
+});
+
+test("o palco nunca é rolável: scrollIntoView num card lateral não o desloca (proteção de CSS)", async () => {
+  const pg = await abrir("../styleguide/index.html#projeto-p1", { width: 700, height: 800 });
+  await sleep(500);
+  const palco = pg.q(".carrossel__palco");
+  const overflow = pg.frame.contentWindow.getComputedStyle(palco).overflowX;
+  assert.ok(overflow === "clip" || overflow === "hidden", `overflow-x inesperado: ${overflow}`);
+  pg.q('.carrossel__item[data-o="2"]').scrollIntoView({ inline: "center", block: "nearest" });
+  pg.q('.carrossel__item[data-o="-2"]').scrollIntoView({ inline: "center", block: "nearest" });
+  assert.equal(palco.scrollLeft, 0, "scrollIntoView rolou o palco");
+  assert.equal(overflow, "clip", "o palco deveria usar overflow: clip");
+  pg.close();
+});
+
+test("um #hash malformado não derruba a página", async () => {
+  const pg = await abrir("../desenvolvedor-frontend.html#%E0%A4%A", { width: 700, height: 800 });
+  assert.equal(pg.q('[role="alert"]'), null, "a página exibiu o erro de carregamento");
+  assert.ok(pg.q(".carrossel, .pe__unico"), "o conteúdo de projetos não foi montado");
+  pg.close();
+});
+
+test("o botão de vídeo ampliar não usa allowfullscreen junto de allow (aviso do navegador)", async () => {
+  const pg = await abrir("../styleguide/index.html", { width: 1280 });
+  pg.irPara("2026");
+  await sleep(150);
+  const iframe = pg.q(".projeto__media--video iframe");
+  assert.ok(iframe.allow.includes("fullscreen"));
+  assert.equal(iframe.hasAttribute("allowfullscreen"), false);
+  pg.close();
+});

@@ -84,7 +84,7 @@ Todo o conteúdo está em `assets/data/`. Os textos e imagens não ficam nos com
 | Uma certificação | `assets/data/certificacoes.js` (catálogo) |
 | Uma competência | `assets/data/competencias.js` (catálogo) |
 | Quais itens aparecem em um currículo, em que ordem e em que ano | `assets/data/curriculos/{slug}.js` (só ids) |
-| `<title>` e descrição de uma aba | o `.html` da página |
+| `<title>`, descrição e meta tags de compartilhamento |  `og:url`, `og:image`, JSON-LD, `robots.txt` e `sitemap.xml` |
 | Cores de um currículo | `assets/css/accents.css` |
 
 Regras importantes:

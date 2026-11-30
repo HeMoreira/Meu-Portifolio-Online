@@ -26,6 +26,20 @@ const abrirHome = (options) => openSite("../index.html", { ready: "#curriculos .
 
 suite("páginas: montagem");
 
+test("clicar no nome do cabeçalho apenas recarrega a página (currículo e home), sem ir para outra", async () => {
+  const casos = [["../desenvolvedor-frontend.html#projetos", "#certificacoes .certificacao"], ["../index.html", "#curriculos .split"]];
+  for (const [caminho, ready] of casos) {
+    const pg = await openSite(caminho, { ready });
+    const antes = pg.win.location.pathname;
+    pg.win.__marca = true;
+    pg.q(".site-header__brand").click();
+    await waitFor(() => !pg.frame.contentWindow.__marca && pg.frame.contentDocument.querySelector(ready), { label: `recarga de ${caminho}` });
+    assert.equal(pg.frame.contentWindow.location.pathname, antes, "a página mudou de endereço");
+    assert.equal(pg.frame.contentWindow.location.hash, "", "o #hash deveria ser descartado ao recarregar");
+    pg.close();
+  }
+});
+
 for (const slug of SLUGS) {
   test(`${slug}: monta cabeçalho, 4 seções, rodapé e navegação, sem erros`, async () => {
     const pg = await abrirCurriculo(slug);
@@ -40,7 +54,9 @@ for (const slug of SLUGS) {
       "a navegação deve ter um link por seção, na ordem",
     );
     assert.ok(pg.q(".site-header__name").textContent.trim(), "o nome do perfil não apareceu no cabeçalho");
-    assert.equal(pg.q(".site-header__brand").href, HOME_URL, "o nome no cabeçalho deve voltar à home");
+    const marca = new URL(pg.q(".site-header__brand").href);
+    assert.equal(marca.pathname, new URL(pg.win.location.href).pathname, "o nome no cabeçalho deve apontar para a própria página");
+    assert.equal(marca.hash, "", "a marca não deve ter #hash (recarrega no topo)");
     assert.equal(pg.doc.documentElement.dataset.accent, slug);
     assert.ok(pg.qa("#competencias .competencia").length > 0, "sem cards de competência");
     assert.ok(pg.qa(".roadmap__node").length > 0, "sem roadmap de projetos");
