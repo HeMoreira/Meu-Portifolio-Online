@@ -74,6 +74,37 @@ export function pauseEmbed(iframe) {
   );
 }
 
+/**
+ * Lê o #hash de um endereço como texto. Um hash malformado (ex.: "#%E0%A4%A") faz
+ * decodeURIComponent lançar URIError; aqui ele vira o texto bruto, nunca derruba a página.
+ * @param {string} [hash] com ou sem o "#" inicial
+ */
+export function decodeHash(hash = "") {
+  const raw = String(hash).replace(/^#/, "");
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
+/**
+ * Rola a página (só na vertical) até deixar `el` no meio da janela.
+ *
+ * Existe no lugar de el.scrollIntoView() para cards do carrossel: scrollIntoView também rola
+ * TODOS os ancestrais com overflow (até os "hidden"), e usa a posição JÁ transformada do card
+ * (translateX durante a animação). Um card vindo da direita arrastava o palco para a esquerda.
+ * Aqui só se usa offsetTop/offsetHeight, que ignoram transform, e só window rola.
+ * @param {HTMLElement} el
+ * @param {"auto"|"smooth"} [behavior]
+ */
+export function rolarParaOCentro(el, behavior = "auto") {
+  let topo = 0;
+  for (let n = el; n; n = n.offsetParent) topo += n.offsetTop;
+  const alvo = topo + el.offsetHeight / 2 - window.innerHeight / 2;
+  window.scrollTo({ top: Math.max(0, alvo), behavior });
+}
+
 /** Ids de âncora padronizados: competências apontam para eles. Experiências usam o prefixo "projeto-". */
 export function anchorId(tipo, id) {
   return `${tipo === "certificacao" ? "certificacao" : "projeto"}-${id}`;

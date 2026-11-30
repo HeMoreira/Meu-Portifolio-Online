@@ -8,7 +8,7 @@
    - Links internos #projeto-{id} (ex.: botão "Ver projeto" das competências)
      trocam de ano, centralizam o item e rolam até ele.
    ========================================================================== */
-import { h, nextId } from "../core.js";
+import { h, nextId, decodeHash, rolarParaOCentro } from "../core.js";
 import { icon } from "../icons.js";
 import { createRoadmap } from "./roadmap.js";
 import { createCarrossel } from "./carrossel.js";
@@ -35,7 +35,7 @@ function localizar(anos, id, anoAtual) {
   return null;
 }
 
-const idDoHash = (hash) => /^#projeto-(.+)$/.exec(decodeURIComponent(hash))?.[1] ?? null;
+const idDoHash = (hash) => /^projeto-(.+)$/.exec(decodeHash(hash))?.[1] ?? null;
 
 /** @param {{anos: {ano: number, itens: object[]}[]}} dados */
 export function createProjetosExperiencia({ anos }) {
@@ -106,7 +106,11 @@ export function createProjetosExperiencia({ anos }) {
     if (achou.ano !== atual) roadmap.set(achou.ano);
     const card = conteudo?.cardDe(achou.item);
     if (card && rolar) {
-      card.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      // Não usar card.scrollIntoView(): ver rolarParaOCentro() em core.js
+      rolarParaOCentro(card, matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+      // Quem navega por link precisa chegar ao destino também com o foco (preventDefault o impediria)
+      card.tabIndex = -1;
+      card.focus({ preventScroll: true });
       card.classList.add("is-alvo");
       setTimeout(() => card.classList.remove("is-alvo"), 2600);
     }

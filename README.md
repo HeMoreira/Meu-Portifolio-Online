@@ -9,7 +9,7 @@ Portfólio profissional: uma página inicial e **quatro currículos** especializ
 ### Página inicial (`index.html`)
 
 - **Apresentação** com texto e uma foto. A foto é a porta de entrada de um easter egg (veja [Modo secreto](#modo-secreto-easter-egg)).
-- **Uma seção para cada currículo** (Suporte de TI, Front-End, Engenharia de IA e Desenvolvimento de Sistemas), com texto, uma mídia 16:9 de movimento sutil e um botão para a página do currículo. As mídias alternam entre esquerda e direita.
+- **Uma seção para cada currículo** (Técnico de Informática, Front-End, Engenharia de IA e Desenvolvimento de Sistemas), com texto, uma mídia 16:9 de movimento sutil e um botão para a página do currículo. As mídias alternam entre esquerda e direita.
 - Menu com *Apresentação* e *Currículos*, e botão de tema.
 
 ### Currículos
@@ -84,7 +84,7 @@ Todo o conteúdo está em `assets/data/`. Os textos e imagens não ficam nos com
 | Uma certificação | `assets/data/certificacoes.js` (catálogo) |
 | Uma competência | `assets/data/competencias.js` (catálogo) |
 | Quais itens aparecem em um currículo, em que ordem e em que ano | `assets/data/curriculos/{slug}.js` (só ids) |
-| `<title>` e descrição de uma aba | o `.html` da página |
+| `<title>`, descrição e meta tags de compartilhamento |  `og:url`, `og:image`, JSON-LD, `robots.txt` e `sitemap.xml` |
 | Cores de um currículo | `assets/css/accents.css` |
 
 Regras importantes:

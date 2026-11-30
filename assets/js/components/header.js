@@ -12,8 +12,10 @@ const DESKTOP_QUERY = "(min-width: 48rem)"; // mesmo ponto de quebra do layout.c
 /**
  * @param {{nome: string, funcao: string}} perfil
  * @param {{id: string, label: string}[]} [sections]
+ * @param {{homeLink?: boolean}} [options] homeLink: botão "Página inicial" ao lado do tema
+ *   (os currículos; na própria home ele não faz sentido)
  */
-export function createHeader(perfil, sections = SECTIONS) {
+export function createHeader(perfil, sections = SECTIONS, { homeLink = false } = {}) {
   const menuButton = h(
     "button",
     {
@@ -39,6 +41,10 @@ export function createHeader(perfil, sections = SECTIONS) {
     icon("moon", "icon-moon"),
   );
 
+  // A marca NÃO leva à home: ela aponta para a própria página (endereço sem #hash), então clicar
+  // apenas a recarrega, voltando ao topo. O caminho para a home é o botão abaixo.
+  const selfUrl = location.pathname + location.search;
+
   const nav = h(
     "nav",
     { class: "site-nav", id: NAV_ID, "aria-label": "Seções do currículo", "data-open": "false" },
@@ -59,7 +65,7 @@ export function createHeader(perfil, sections = SECTIONS) {
       { class: "container site-header__inner" },
       h(
         "a",
-        { class: "site-header__brand", href: HOME_URL, title: "Ir para a página inicial" },
+        { class: "site-header__brand", href: selfUrl, title: "Recarregar a página" },
         h("span", { class: "site-header__name" }, perfil.nome),
         h("span", { class: "site-header__role" }, perfil.funcao),
       ),

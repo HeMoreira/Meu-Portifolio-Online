@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /styleguide/
+Disallow: /tests/
+
+Sitemap: https://hemoreira.github.io/Meu-Portifolio-Online/sitemap.xml

@@ -86,7 +86,6 @@ function createMedia(media, titulo, card, medicao) {
         "data-provider": embed.youtube ? "youtube" : null,
         loading: "lazy", // só carrega o player quando o card se aproxima da tela
         allow: "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen",
-        allowfullscreen: true,
         referrerpolicy: "strict-origin-when-cross-origin",
       }),
       createVideoToggle(card, titulo),

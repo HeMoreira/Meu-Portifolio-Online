@@ -97,7 +97,11 @@
   margin: 0;
   padding: var(--space-5) 0 var(--space-6);
   list-style: none;
+  /* "clip" (e não só "hidden"): o palco NUNCA pode ser rolado, nem por scrollIntoView/focus/âncora.
+     Com "hidden" ele continua sendo um contêiner rolável e um card vindo da direita o deixava
+     deslocado para a esquerda. "hidden" fica como reserva para navegadores sem suporte a "clip". */
   overflow: hidden;
+  overflow: clip;
   /* a linha "continua": cards das pontas esmaecem */
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }

@@ -3,7 +3,7 @@
    skip link, header, <main>, rodapé, rótulo do botão de tema, scroll-spy
    e rolagem até o #hash. Cada página só fornece o <main> e a lista de seções.
    ========================================================================== */
-import { h } from "./core.js";
+import { h, decodeHash } from "./core.js";
 import { createHeader, initScrollSpy } from "./components/header.js";
 import { createFooter } from "./components/footer.js";
 import { SECTIONS } from "./config.js";
@@ -24,6 +24,6 @@ export function mountPage({ perfil, main, sections = SECTIONS }) {
 
   // O alvo do #hash não existia quando o navegador tentou rolar até ele
   if (location.hash.length > 1) {
-    document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    document.getElementById(decodeHash(location.hash))?.scrollIntoView();
   }
 }
