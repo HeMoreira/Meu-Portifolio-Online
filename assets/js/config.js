@@ -23,8 +23,8 @@ export const HOME_SECTIONS = [
  *   - a identidade de cor (CSS)   → <html data-accent="{slug}">
  */
 export const CURRICULOS = [
-  { slug: "suporte-de-ti", rotulo: "Suporte de TI" },
-  { slug: "desenvolvedor-frontend", rotulo: "Front-End" },
-  { slug: "domador-de-ias", rotulo: "Domador de IAs" },
+  { slug: "suporte-de-ti", rotulo: "Técnico de Informática" },
+  { slug: "desenvolvedor-frontend", rotulo: "Desenvolvedor Front-End" },
+  { slug: "domador-de-ias", rotulo: "Desenvolvedor de IA" },
   { slug: "desenvolvedor-versatil", rotulo: "Desenvolvedor Versátil" },
 ];

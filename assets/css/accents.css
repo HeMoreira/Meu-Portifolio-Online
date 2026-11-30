@@ -33,7 +33,7 @@
   --accent-dark-detail: #a0ceff;
 }
 
-/* Suporte de TI — turquesa / azul-escuro */
+/* Técnico de Informática — turquesa / azul-escuro */
 :root[data-accent="suporte-de-ti"] {
   --accent-light-fill: #75eae8;
   --accent-light-detail: #14532d;

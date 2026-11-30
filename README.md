@@ -9,7 +9,7 @@ Portfólio profissional: uma página inicial e **quatro currículos** especializ
 ### Página inicial (`index.html`)
 
 - **Apresentação** com texto e uma foto. A foto é a porta de entrada de um easter egg (veja [Modo secreto](#modo-secreto-easter-egg)).
-- **Uma seção para cada currículo** (Suporte de TI, Front-End, Engenharia de IA e Desenvolvimento de Sistemas), com texto, uma mídia 16:9 de movimento sutil e um botão para a página do currículo. As mídias alternam entre esquerda e direita.
+- **Uma seção para cada currículo** (Técnico de Informática, Front-End, Engenharia de IA e Desenvolvimento de Sistemas), com texto, uma mídia 16:9 de movimento sutil e um botão para a página do currículo. As mídias alternam entre esquerda e direita.
 - Menu com *Apresentação* e *Currículos*, e botão de tema.
 
 ### Currículos
